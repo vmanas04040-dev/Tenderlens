@@ -7,7 +7,7 @@ from typing import Optional
 from pydantic import BaseModel, Field
 
 from core.llm import LLMClient
-from core.schema import EvidenceRef, PageBlock, PageStore, TenderCondition
+from core.schema import EvidenceRef, PageStore, TenderCondition
 from pipeline.extract_pumps import _chunk_blocks_by_clauses, _format_blocks
 
 
@@ -72,7 +72,7 @@ def extract_conditions(store: PageStore, llm: Optional[LLMClient] = None) -> lis
 
     collected: list[TenderCondition] = []
     if llm is not None:
-        chunks = _chunk_blocks_by_clauses(relevant_blocks, max_chars=24000)
+        chunks = _chunk_blocks_by_clauses(relevant_blocks, max_chars=52000)
         for idx, chunk in enumerate(chunks):
             prompt = (
                 "Extract ALL non-technical bidding conditions from this tender chunk.\n"

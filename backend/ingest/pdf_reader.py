@@ -1,4 +1,4 @@
-"""PDF reader using PyMuPDF (text + scan detection + 200 DPI PNG) and pdfplumber (tables)."""
+"""PDF reader using PyMuPDF (fast C text/tables + scan detection + 200 DPI PNG)."""
 
 from __future__ import annotations
 
@@ -7,8 +7,7 @@ import logging
 import re
 from pathlib import Path
 
-import fitz  # PyMuPDF
-import pdfplumber
+import pymupdf as fitz  # PyMuPDF
 
 from core import config
 from core.schema import PageBlock
@@ -51,24 +50,6 @@ def read_pdf(file_path: Path, filename: str) -> tuple[list[PageBlock], int]:
         raise ValueError(f"PDF '{filename}' is password-protected.")
 
     num_pages = len(doc)
-    plumber_tables: dict[int, list[str]] = {}
-    try:
-        with pdfplumber.open(str(file_path)) as plumber_pdf:
-            for idx, p_page in enumerate(plumber_pdf.pages, start=1):
-                extracted = p_page.extract_tables() or []
-                formatted_tables: list[str] = []
-                for tbl in extracted:
-                    rows = [
-                        " | ".join((cell or "").replace("\n", " ").strip() for cell in row)
-                        for row in tbl
-                        if any((cell or "").strip() for cell in row)
-                    ]
-                    if rows:
-                        formatted_tables.append("\n".join(rows))
-                if formatted_tables:
-                    plumber_tables[idx] = formatted_tables
-    except Exception as exc:
-        logger.warning("pdfplumber failed on %s: %s", filename, exc)
 
     for page_idx in range(num_pages):
         page_num = page_idx + 1
@@ -111,17 +92,29 @@ def read_pdf(file_path: Path, filename: str) -> tuple[list[PageBlock], int]:
                     clause_refs=refs,
                 )
             )
-            for t_idx, tbl_text in enumerate(plumber_tables.get(page_num, []), start=1):
-                blocks.append(
-                    PageBlock(
-                        block_id=f"{filename}::p{page_num}::table{t_idx}",
-                        file=filename,
-                        page_or_sheet=page_label,
-                        source_type="digital_table",
-                        text=tbl_text,
-                        clause_refs=sorted(set(CLAUSE_REF_RE.findall(tbl_text))),
-                    )
-                )
+            # Fast native C table detection via PyMuPDF
+            try:
+                tables = page.find_tables()
+                for t_idx, tbl in enumerate(tables.tables, start=1):
+                    rows = [
+                        " | ".join((cell or "").replace("\n", " ").strip() for cell in row)
+                        for row in tbl.extract()
+                        if any((cell or "").strip() for cell in row)
+                    ]
+                    if rows:
+                        tbl_text = "\n".join(rows)
+                        blocks.append(
+                            PageBlock(
+                                block_id=f"{filename}::p{page_num}::table{t_idx}",
+                                file=filename,
+                                page_or_sheet=page_label,
+                                source_type="digital_table",
+                                text=tbl_text,
+                                clause_refs=sorted(set(CLAUSE_REF_RE.findall(tbl_text))),
+                            )
+                        )
+            except Exception as exc:
+                logger.debug("PyMuPDF table check skipped on %s p%d: %s", filename, page_num, exc)
 
     doc.close()
     return blocks, num_pages

@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Layers } from "lucide-react";
+
+import { TenderLensMark } from "./components/Logo.jsx";
 
 import UploadZone from "./components/UploadZone.jsx";
 import PipelineStepper from "./components/PipelineStepper.jsx";
@@ -43,10 +44,26 @@ export default function App() {
 
   useEffect(() => {
     if (!jobId || result) return;
+    let consecutiveFailures = 0;
     const timer = setInterval(async () => {
       try {
         const res = await fetch(`/api/status/${jobId}`);
-        if (!res.ok) return;
+        if (res.status === 404) {
+          setError("Previous analysis job was cleared (server restarted). Please upload your tender pack again.");
+          setJobId(null);
+          setJobStatus(null);
+          clearInterval(timer);
+          return;
+        }
+        if (!res.ok) {
+          consecutiveFailures += 1;
+          if (consecutiveFailures >= 10) {
+            setError("Server returned repeated errors while checking job status. Please try again.");
+            clearInterval(timer);
+          }
+          return;
+        }
+        consecutiveFailures = 0;
         const data = await res.json();
         setJobStatus(data);
         if (data.status === "completed" && data.result) {
@@ -57,7 +74,11 @@ export default function App() {
           clearInterval(timer);
         }
       } catch {
-        // retry next tick
+        consecutiveFailures += 1;
+        if (consecutiveFailures >= 10) {
+          setError("Lost connection to TenderLens server. Please check that the server is running and retry.");
+          clearInterval(timer);
+        }
       }
     }, 1200);
     return () => clearInterval(timer);
@@ -74,31 +95,40 @@ export default function App() {
 
   const tabs = result
     ? [
-        { id: "pumps", label: `Pumps (${result.pumps.length})` },
-        { id: "conditions", label: `Conditions (${result.conditions.length})` },
-        { id: "issues", label: `Issues & Conflicts (${result.issues.length})` },
-        { id: "other", label: `Other & Existing (${result.other_equipment.length + result.existing_equipment.length})` },
+        { id: "pumps", label: "Pump Workbench", count: result.pumps.length },
+        { id: "conditions", label: "Bid Conditions & Risks", count: result.conditions.length },
+        { id: "issues", label: "Conflicts & Coverage", count: result.issues.length },
+        { id: "other", label: "Isolated Equipment", count: result.other_equipment.length + result.existing_equipment.length },
       ]
     : [];
 
   return (
-    <div className="min-h-screen bg-slate-50">
-      <header className="border-b border-slate-200 bg-white">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-3.5">
-          <div className="flex items-center gap-2.5">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-900 text-white">
-              <Layers className="h-4 w-4" />
-            </div>
+    <div className="min-h-screen bg-[#F4F6F9]">
+      {/* Architectural Top Bar */}
+      <header className="sticky top-0 z-30 border-b border-slate-800 bg-slate-950 text-white">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-3">
+          <div className="flex items-center gap-3">
+            <TenderLensMark className="h-9 w-9 shrink-0 rounded-lg shadow-xs ring-1 ring-teal-500/30" />
             <div>
-              <span className="text-sm font-bold tracking-tight text-slate-900">TenderLens</span>
-              <span className="ml-2 text-xs text-slate-400">Pump Tender Extractor</span>
+              <div className="flex items-center gap-2">
+                <span className="text-sm font-bold tracking-tight text-white">TenderLens</span>
+                <span className="rounded bg-slate-800 px-1.5 py-0.5 font-mono text-[10px] text-teal-400">v1.0</span>
+              </div>
+              <span className="hidden text-[11px] text-slate-400 sm:block">
+                Industrial Pump Tender Intelligence
+              </span>
             </div>
           </div>
-          <span className="text-xs text-slate-400">Citation-Verified • SI Normalized</span>
+
+          <div className="flex items-center gap-3 text-[11px] text-slate-300">
+            <span className="hidden rounded-full border border-slate-800 bg-slate-900 px-3 py-1 sm:inline-flex">
+              Quote-Verified • SI Normalized • DB-Ready
+            </span>
+          </div>
         </div>
       </header>
 
-      <main className="mx-auto max-w-6xl px-6 py-8">
+      <main className="mx-auto max-w-7xl px-6 py-7">
         {error && (
           <div className="mb-6 rounded-xl border border-rose-300 bg-rose-50 px-4 py-3 text-xs font-medium text-rose-800">
             {error}
@@ -113,23 +143,32 @@ export default function App() {
 
         {result && (
           <div className="space-y-6">
-            <SummaryHeader data={result} jobId={jobId} onReset={resetAll} />
+            <SummaryHeader data={result} jobId={jobId} onReset={resetAll} onJumpTab={setActiveTab} />
 
-            <div className="flex flex-wrap gap-1 border-b border-slate-200">
-              {tabs.map((t) => (
-                <button
-                  key={t.id}
-                  type="button"
-                  onClick={() => setActiveTab(t.id)}
-                  className={`border-b-2 px-4 py-2.5 text-xs font-semibold transition ${
-                    activeTab === t.id
-                      ? "border-slate-900 text-slate-900"
-                      : "border-transparent text-slate-500 hover:text-slate-800"
-                  }`}
-                >
-                  {t.label}
-                </button>
-              ))}
+            {/* Pill Tab Bar */}
+            <div className="flex flex-wrap gap-1.5 rounded-xl border border-slate-200 bg-white p-1.5 shadow-2xs">
+              {tabs.map((t) => {
+                const active = activeTab === t.id;
+                return (
+                  <button
+                    key={t.id}
+                    type="button"
+                    onClick={() => setActiveTab(t.id)}
+                    className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold transition ${
+                      active ? "bg-slate-900 text-white shadow-2xs" : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+                    }`}
+                  >
+                    <span>{t.label}</span>
+                    <span
+                      className={`rounded-full px-1.5 py-0.5 font-mono text-[10px] ${
+                        active ? "bg-teal-500 text-slate-950" : "bg-slate-200/80 text-slate-700"
+                      }`}
+                    >
+                      {t.count}
+                    </span>
+                  </button>
+                );
+              })}
             </div>
 
             <AnimatePresence mode="wait">

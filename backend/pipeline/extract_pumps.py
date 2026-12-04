@@ -13,16 +13,32 @@ from core.schema import (
     PageBlock,
     PageStore,
     PumpParameter,
+    PumpQuantity,
     PumpSpec,
     TenderIssue,
+)
+from pipeline.validate import (
+    canonicalize_param_key,
+    deduplicate_pump_parameters,
+    deduplicate_special_requirements,
 )
 
 CLAUSE_SPLIT_RE = re.compile(r"(?=\n\s*(?:\d+\.\d+(?:\.\d+)?|Clause\s+\d+|SECTION\s+[IVX0-9]+|DATA\s+SHEET))", re.IGNORECASE)
 CLAUSE_MENTION_RE = re.compile(r"\bClause\s+(\d+(?:\.\d+)*)\b", re.IGNORECASE)
 
 
+class _InventoryPump(BaseModel):
+    """Lean Pass 1 inventory record (no nested parameter schema overhead)."""
+    pump_id: str
+    name: str
+    tags: list[str] = Field(default_factory=list)
+    family: Optional[str] = None
+    qty: PumpQuantity = Field(default_factory=PumpQuantity)
+    location: Optional[str] = None
+
+
 class _InventoryResult(BaseModel):
-    pumps: list[PumpSpec] = Field(default_factory=list)
+    pumps: list[_InventoryPump] = Field(default_factory=list)
     other_equipment: list[EquipmentItem] = Field(default_factory=list)
     existing_equipment: list[EquipmentItem] = Field(default_factory=list)
 
@@ -35,11 +51,6 @@ class _ChunkPumpParams(BaseModel):
 
 class _MapParamBatch(BaseModel):
     pump_updates: list[_ChunkPumpParams] = Field(default_factory=list)
-
-
-class _PumpDetailResult(BaseModel):
-    parameters: list[PumpParameter] = Field(default_factory=list)
-    special_requirements: list[str] = Field(default_factory=list)
 
 
 def _split_block_on_clauses(block: PageBlock, max_chars: int = 12000) -> list[PageBlock]:
@@ -143,19 +154,16 @@ def _is_commercial_noise(text: str) -> bool:
 
 
 def _merge_parameter(existing_list: list[PumpParameter], incoming: PumpParameter) -> None:
-    """Merge parameters across map chunks, keeping more specific/stated data over not_stated."""
-    key_norm = incoming.key.lower().strip()
-    for idx, cur in enumerate(existing_list):
-        if cur.key.lower().strip() == key_norm:
-            if cur.status == "not_stated" and incoming.status != "not_stated":
-                existing_list[idx] = incoming
-            elif incoming.status != "not_stated" and len(incoming.evidence) > len(cur.evidence):
-                existing_list[idx] = incoming
-            return
+    """Merge parameters across map chunks using canonical snake_case keys."""
+    incoming.key = canonicalize_param_key(incoming.key)
+    if incoming.status != "amended":
+        incoming.was = None
     existing_list.append(incoming)
+    merged = deduplicate_pump_parameters(existing_list)
+    existing_list[:] = merged
 
 
-def _regex_pump_baseline(store: PageStore) -> _InventoryResult:
+def _regex_pump_baseline(store: PageStore) -> list[PumpSpec]:
     """Deterministic no-AI fallback that inventories pump-like headings and basic duty numbers."""
     pumps: list[PumpSpec] = []
     seen_ids: set[str] = set()
@@ -197,12 +205,13 @@ def _regex_pump_baseline(store: PageStore) -> _InventoryResult:
                 )
             pumps.append(PumpSpec(pump_id=pid, name=f"Pump {pid}", parameters=params))
 
-    return _InventoryResult(pumps=pumps)
+    return pumps
 
 
 def extract_pumps(
     store: PageStore,
     llm: Optional[LLMClient] = None,
+    on_progress=None,
 ) -> tuple[list[PumpSpec], list[EquipmentItem], list[EquipmentItem], list[TenderIssue]]:
     """Two-pass map-reduce extraction with cross-reference & annexure stitching (no truncation)."""
     issues: list[TenderIssue] = []
@@ -220,7 +229,10 @@ def extract_pumps(
     existing_equip: list[EquipmentItem] = []
 
     if llm is not None:
-        for chunk_idx, chunk in enumerate(_chunk_blocks_by_clauses(relevant_blocks, max_chars=22000)):
+        inv_chunks = _chunk_blocks_by_clauses(relevant_blocks, max_chars=52000)
+        for chunk_idx, chunk in enumerate(inv_chunks):
+            if on_progress:
+                on_progress(3, f"Inventorying pumps & equipment (chunk {chunk_idx + 1}/{len(inv_chunks)})...")
             prompt = (
                 "You are a Pump Sales Engineering analyst. Inventory EVERY NEW PUMP TYPE to be supplied in this tender.\n"
                 "CRITICAL RULES:\n"
@@ -236,7 +248,14 @@ def extract_pumps(
                 for p in res.pumps:
                     key = p.pump_id.strip().upper()
                     if key not in merged_pumps:
-                        merged_pumps[key] = p
+                        merged_pumps[key] = PumpSpec(
+                            pump_id=p.pump_id,
+                            name=p.name,
+                            tags=p.tags,
+                            family=p.family,
+                            qty=p.qty,
+                            location=p.location,
+                        )
                     else:
                         existing = merged_pumps[key]
                         existing.tags = sorted(set(existing.tags + p.tags))
@@ -248,8 +267,7 @@ def extract_pumps(
                 existing_equip.extend(res.existing_equipment)
 
     if not merged_pumps:
-        baseline = _regex_pump_baseline(store)
-        for p in baseline.pumps:
+        for p in _regex_pump_baseline(store):
             merged_pumps[p.pump_id] = p
 
     # Deduplicate other_equipment and existing_equipment
@@ -272,19 +290,22 @@ def extract_pumps(
     # --- PASS 2A (MAP): Extract pump parameters across EVERY chunk (zero truncation!) ---
     if llm is not None and pumps_list:
         pump_roster = ", ".join(f"{p.pump_id} ({p.name})" for p in pumps_list)
-        all_chunks = _chunk_blocks_by_clauses(relevant_blocks, max_chars=22000)
+        all_chunks = _chunk_blocks_by_clauses(relevant_blocks, max_chars=52000)
 
         for chunk_idx, chunk in enumerate(all_chunks):
+            if on_progress:
+                on_progress(3, f"Extracting pump parameters (chunk {chunk_idx + 1}/{len(all_chunks)})...")
             prompt = (
                 f"You are extracting technical selection parameters for these pump groups: {pump_roster}.\n"
                 "Scan this chunk and return updates ONLY for pumps mentioned or specified in this chunk.\n"
                 "CRITICAL RULES:\n"
                 "1. Quote FIRST, value SECOND: every parameter MUST include `evidence` with exact `file`, `page_or_sheet`, `clause_or_cell`, `block_id`, and verbatim `quote`.\n"
-                "2. Extract ALL hydraulic (flow/capacity, rated_head, operating_head_range, npsh, efficiency, speed_rpm), liquid (fluid, temperature, turbidity, solids, pH, chlorides), "
-                "installation (type, orientation, elevation), MOC (casing, impeller, shaft, seal), driver (motor_power, motor_voltage, starter_type, enclosure), site, and compliance parameters.\n"
-                "3. If a parameter references another clause or annexure (e.g., 'as per Clause 6.7.2'), record the reference verbatim so the next pass can resolve it.\n"
-                "4. If this chunk comes from `TYPE: vision_only`, set `status: 'vision_only'`.\n"
-                "5. Keep `special_requirements` strictly technical (e.g., BEP duty range, witness tests, coatings)—exclude commercial pricing/EMD/L-1 clauses.\n\n"
+                "2. ALWAYS use canonical `snake_case` keys: `rated_flow`, `rated_head`, `operating_head_range`, `npsh_required`, `pump_efficiency`, `speed_rpm`, `fluid`, `casing_moc`, `impeller_moc`, `shaft_moc`, `wear_ring_moc`, `motor_power`, `motor_voltage`, `starter_type`, `enclosure`.\n"
+                "3. ALWAYS populate `value` with the concrete number or descriptive text (e.g. 'Raw Municipal Sewage', 'Cast Iron IS 210 FG 260', 'SS 410', 'IP68 Submersible'); NEVER leave `value` null when the text appears in the quote.\n"
+                "4. NEVER emit unmentioned optional fields (like `starter_type`) as 'stated'; omit optional fields that do not appear in the chunk.\n"
+                "5. Leave `was` null (only Corrigendums set `was`). If a parameter references another clause (e.g. 'as per Clause 6.7.2'), record it so Pass 2B resolves it.\n"
+                "6. If this chunk comes from `TYPE: vision_only`, set `status: 'vision_only'`.\n"
+                "7. Keep `special_requirements` strictly technical—exclude commercial pricing/EMD/L-1 clauses.\n\n"
                 f"CHUNK {chunk_idx + 1} OF {len(all_chunks)}:\n{_format_blocks(chunk)}"
             )
             batch = llm.generate_structured(
@@ -309,50 +330,63 @@ def extract_pumps(
                         if sr and not _is_commercial_noise(sr) and sr not in target.special_requirements:
                             target.special_requirements.append(sr)
 
-        # --- PASS 2B (REDUCE / CROSS-REF & ANNEXURE STITCHING) ---
+        # --- PASS 2B (REDUCE / CROSS-REF & ANNEXURE STITCHING — single batched call!) ---
         annexure_and_drawing_blocks = [
             b for b in relevant_blocks
             if any(f.filename == b.file and f.role in ("ANNEXURE", "DRAWING") for f in store.files)
         ]
-        annex_text = _format_blocks(annexure_and_drawing_blocks)[:18000]
+        annex_text = _format_blocks(annexure_and_drawing_blocks)[:24000]
 
+        all_ref_blocks: dict[str, PageBlock] = {}
+        pump_summaries: list[str] = []
         for pump in pumps_list:
-            ref_blocks = _find_referenced_clauses(pump, relevant_blocks)
-            if not ref_blocks and not annex_text:
-                continue
-            ref_text = _format_blocks(ref_blocks)[:10000]
-            current_summary = "\n".join(
-                f"- {pr.key}: {pr.value} {pr.unit_original or ''} (status={pr.status})"
-                for pr in pump.parameters
-            )
+            for rb in _find_referenced_clauses(pump, relevant_blocks):
+                all_ref_blocks[rb.block_id] = rb
+            summary_lines = [
+                f"  - {pr.key}: {pr.value} {pr.unit_original or ''} (status={pr.status})"
+                for pr in pump.parameters[:15]
+            ]
+            pump_summaries.append(f"PUMP {pump.pump_id} ({pump.name}):\n" + ("\n".join(summary_lines) or "  (none)"))
+
+        if all_ref_blocks or annex_text:
+            if on_progress:
+                on_progress(3, "Resolving cross-references & Annexure design values...")
+            ref_text = _format_blocks(list(all_ref_blocks.values()))[:18000]
             prompt = (
-                f"Resolve cross-references and attach applicable Annexure/Drawing design values for pump '{pump.pump_id} - {pump.name}'.\n"
-                f"EXISTING PARAMETERS:\n{current_summary or '(none yet)'}\n\n"
+                "Resolve cross-references and attach applicable Annexure/Drawing design values across ALL pumps listed below.\n"
+                "EXISTING PUMP SUMMARIES:\n" + "\n".join(pump_summaries) + "\n\n"
                 "CRITICAL RULES:\n"
-                "1. If an existing parameter says 'as per Clause X.Y' or similar, find the actual rule/value in REFERENCED CLAUSES below, return the resolved parameter with `status: 'derived'` and exact evidence.\n"
-                "2. If this is a raw-water or water-handling pump and Annexure-B / site data gives max turbidity, suspended solids, temperature, pH, or ambient site conditions applicable to it, attach those design values with `status: 'derived'`.\n"
-                "3. If Drawings provide sump levels, FSL/LWL, static head, or pipe sizes for this pump, include them with `status: 'vision_only'`.\n"
-                "4. Return ONLY newly resolved or derived parameters (do not repeat parameters that are already concrete, unless replacing an unresolved 'as per Clause...' reference). Do NOT invent values.\n\n"
+                "1. If a pump parameter says 'as per Clause X.Y', find the actual rule/value in REFERENCED CLAUSES below, return it under that pump's `pump_id` with `status: 'derived'` and exact evidence.\n"
+                "2. Attach Annexure or Drawing design values ONLY when the fluid/location matches that pump's actual service (e.g., raw river water quality turbidity/solids/temp applies ONLY to raw-water pumps; clear-water sump drawings apply ONLY to clear-water/backwash pumps—NEVER attach raw river water quality to clear-water, chemical dosing, or fire pumps).\n"
+                "3. If Drawings provide sump levels, FSL/LWL, static head, or pipe sizes for a matching pump, include them with `status: 'vision_only'`.\n"
+                "4. Return ONLY newly resolved or derived parameters (do not repeat parameters that are already concrete). Do NOT invent values.\n\n"
                 f"REFERENCED CLAUSES:\n{ref_text}\n\n"
                 f"ANNEXURES & DRAWINGS:\n{annex_text}"
             )
-            resolved = llm.generate_structured(
-                f"pump_resolve::{store.tender_id}::{pump.pump_id}",
+            batch_resolved = llm.generate_structured(
+                f"pump_resolve_batch::{store.tender_id}",
                 prompt,
-                _PumpDetailResult,
+                _MapParamBatch,
             )
-            if resolved:
-                for param in resolved.parameters:
-                    if param.status == "stated":
-                        param.status = "derived"
-                    _merge_parameter(pump.parameters, param)
-                for sr in resolved.special_requirements:
-                    if sr and not _is_commercial_noise(sr) and sr not in pump.special_requirements:
-                        pump.special_requirements.append(sr)
+            if batch_resolved:
+                for upd in batch_resolved.pump_updates:
+                    target = merged_pumps.get(upd.pump_id.strip().upper())
+                    if not target:
+                        continue
+                    for param in upd.parameters:
+                        if param.status == "stated":
+                            param.status = "derived"
+                        _merge_parameter(target.parameters, param)
+                    for sr in upd.special_requirements:
+                        if sr and not _is_commercial_noise(sr) and sr not in target.special_requirements:
+                            target.special_requirements.append(sr)
 
-    # Filter out any residual commercial noise and flag missing data sheets
+    # Filter commercial noise, deduplicate special_requirements & parameters, and flag missing data sheets
     for pump in pumps_list:
-        pump.special_requirements = [sr for sr in pump.special_requirements if not _is_commercial_noise(sr)]
+        pump.parameters = deduplicate_pump_parameters(pump.parameters)
+        pump.special_requirements = deduplicate_special_requirements(
+            [sr for sr in pump.special_requirements if not _is_commercial_noise(sr)]
+        )
         stated_hydraulic = [
             p for p in pump.parameters
             if p.category == "hydraulic" and p.status != "not_stated" and p.value != "NOT STATED IN TENDER"

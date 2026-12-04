@@ -18,10 +18,6 @@ logger = logging.getLogger(__name__)
 T = TypeVar("T", bound=BaseModel)
 
 
-class AllProvidersFailedError(RuntimeError):
-    """Raised when every configured AI provider fails or is unavailable."""
-
-
 def _cache_key(task: str, payload: str, model_hint: str) -> str:
     raw = f"{task}|{model_hint}|{payload}".encode("utf-8", errors="ignore")
     return hashlib.sha256(raw).hexdigest()
@@ -65,6 +61,12 @@ class LLMClient:
         self.groq_api_key = config.GROQ_API_KEY
         self.openrouter_api_key = config.OPENROUTER_API_KEY
         self.last_provider_used = "regex"
+        self.used_providers: list[str] = []
+
+    def _record_provider(self, provider: str) -> None:
+        self.last_provider_used = provider
+        if provider not in self.used_providers:
+            self.used_providers.append(provider)
 
     def _call_gemini_text(
         self,
@@ -83,6 +85,7 @@ class LLMClient:
             gen_config.response_mime_type = "application/json"
             gen_config.response_schema = schema_cls
 
+        last_exc: Optional[Exception] = None
         for attempt in range(3):
             try:
                 response = client.models.generate_content(
@@ -94,12 +97,24 @@ class LLMClient:
                     return response.text
                 raise RuntimeError("Empty response from Gemini")
             except Exception as exc:
-                if attempt == 2:
-                    raise
-                sleep_s = 1.5 * (2 ** attempt)
-                logger.warning("Gemini retry %d after error: %s", attempt + 1, exc)
-                time.sleep(sleep_s)
-        raise RuntimeError("Gemini failed after retries")
+                last_exc = exc
+                msg = str(exc)
+                if "404" in msg or "NOT_FOUND" in msg:
+                    break
+                if "429" in msg or "RESOURCE_EXHAUSTED" in msg:
+                    # Wait briefly only once if fallback providers exist, else cap wait so UI never hangs
+                    if self.groq_api_key or self.openrouter_api_key:
+                        break  # immediately fail over to Groq/OpenRouter
+                    if attempt == 0:
+                        logger.warning("Gemini 429 rate limit hit; pacing 12s before single retry...")
+                        time.sleep(12.0)
+                        continue
+                    break
+                if attempt < 2:
+                    sleep_s = 1.5 * (2 ** attempt)
+                    logger.warning("Gemini (%s) retry %d after error: %s", config.GEMINI_MODEL, attempt + 1, exc)
+                    time.sleep(sleep_s)
+        raise last_exc or RuntimeError("Gemini failed after retries")
 
     def _call_gemini_vision(self, prompt: str, image_b64: str, mime_type: str) -> str:
         if not self.gemini_api_key:
@@ -123,6 +138,12 @@ class LLMClient:
                     return response.text
                 raise RuntimeError("Empty vision response from Gemini")
             except Exception as exc:
+                msg = str(exc)
+                if "429" in msg or "RESOURCE_EXHAUSTED" in msg:
+                    if attempt == 0:
+                        time.sleep(12.0)
+                        continue
+                    raise
                 if attempt == 2:
                     raise
                 time.sleep(1.5 * (2 ** attempt))
@@ -151,11 +172,22 @@ class LLMClient:
         if json_mode:
             body["response_format"] = {"type": "json_object"}
 
-        with httpx.Client(timeout=60.0) as client:
-            resp = client.post(url, headers=headers, json=body)
-            resp.raise_for_status()
-            data = resp.json()
-            return data["choices"][0]["message"]["content"]
+        for attempt in range(2):
+            try:
+                with httpx.Client(timeout=60.0) as client:
+                    resp = client.post(url, headers=headers, json=body)
+                    if resp.status_code == 400 and json_mode:
+                        body.pop("response_format", None)
+                        resp = client.post(url, headers=headers, json=body)
+                    resp.raise_for_status()
+                    data = resp.json()
+                    return data["choices"][0]["message"]["content"]
+            except Exception as exc:
+                if attempt == 0 and ("10054" in str(exc) or isinstance(exc, httpx.TransportError)):
+                    time.sleep(1.5)
+                    continue
+                raise
+        raise RuntimeError(f"Provider call failed for {model}")
 
     def transcribe_image(self, image_b64: str, mime_type: str, context_hint: str = "") -> Optional[str]:
         """Step 1 of two-step vision: transcribe scanned page or drawing into plain text."""
@@ -194,7 +226,7 @@ class LLMClient:
         cached = _read_cache(key)
         if cached and "payload" in cached:
             try:
-                self.last_provider_used = cached.get("provider", "cache")
+                self._record_provider(cached.get("provider", "gemini"))
                 return schema_cls.model_validate(cached["payload"])
             except Exception:
                 pass
@@ -207,7 +239,7 @@ class LLMClient:
         for provider in config.PROVIDER_CHAIN:
             if provider == "regex":
                 # Caller handles deterministic regex baseline when None is returned
-                self.last_provider_used = "regex"
+                self._record_provider("regex")
                 return None
             try:
                 if provider == "gemini":
@@ -233,12 +265,12 @@ class LLMClient:
 
                 parsed = json.loads(_strip_code_fences(raw))
                 validated = schema_cls.model_validate(parsed)
-                self.last_provider_used = provider
+                self._record_provider(provider)
                 _write_cache(key, {"payload": validated.model_dump(), "provider": provider})
                 return validated
             except Exception as exc:
                 logger.warning("Provider %s failed for %s: %s", provider, task_name, exc)
                 continue
 
-        self.last_provider_used = "regex"
+        self._record_provider("regex")
         return None

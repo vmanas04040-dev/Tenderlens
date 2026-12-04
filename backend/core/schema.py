@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from typing import Any, Literal, Optional
-from pydantic import BaseModel, Field
+from typing import Literal, Optional, Union
+from pydantic import BaseModel, Field, field_validator
 
 
 # ---------------------------------------------------------------------------
@@ -21,7 +21,7 @@ class PageBlock(BaseModel):
     image_bytes_b64: Optional[str] = None
     mime_type: Optional[str] = None
     clause_refs: list[str] = Field(default_factory=list)
-    metadata: dict[str, Any] = Field(default_factory=dict)
+    metadata: dict[str, Union[str, int, float, bool, None]] = Field(default_factory=dict)
 
 
 class FileRecord(BaseModel):
@@ -65,6 +65,7 @@ class EvidenceRef(BaseModel):
     block_id: str = ""
     quote: str = ""
     verified: bool = False
+    image_url: Optional[str] = None
 
 
 class PumpQuantity(BaseModel):
@@ -87,12 +88,12 @@ class PumpParameter(BaseModel):
         "compliance",
         "other",
     ] = "other"
-    value: Any = "NOT STATED IN TENDER"
+    value: Union[float, int, str, None] = "NOT STATED IN TENDER"
     unit_original: Optional[str] = None
     value_si: Optional[float] = None
     unit_si: Optional[str] = None
     comparator: Literal["exact", "min", "max", "range"] = "exact"
-    basis: Literal["rated", "operating", "design", "max", "min", "not_stated"] = "not_stated"
+    basis: Literal["rated", "operating", "design", "max", "min", "range", "not_stated"] = "not_stated"
     status: Literal[
         "stated",
         "amended",
@@ -103,6 +104,39 @@ class PumpParameter(BaseModel):
     ] = "stated"
     was: Optional[str] = None
     evidence: list[EvidenceRef] = Field(default_factory=list)
+
+    @field_validator("category", mode="before")
+    @classmethod
+    def _norm_category(cls, v: object) -> str:
+        allowed = {"hydraulic", "liquid", "installation", "moc", "driver", "site", "compliance", "other"}
+        s = str(v or "other").strip().lower()
+        return s if s in allowed else "other"
+
+    @field_validator("comparator", mode="before")
+    @classmethod
+    def _norm_comparator(cls, v: object) -> str:
+        allowed = {"exact", "min", "max", "range"}
+        s = str(v or "exact").strip().lower()
+        return s if s in allowed else "exact"
+
+    @field_validator("basis", mode="before")
+    @classmethod
+    def _norm_basis(cls, v: object) -> str:
+        allowed = {"rated", "operating", "design", "max", "min", "range", "not_stated"}
+        s = str(v or "not_stated").strip().lower()
+        return s if s in allowed else "not_stated"
+
+    @field_validator("status", mode="before")
+    @classmethod
+    def _norm_status(cls, v: object) -> str:
+        allowed = {"stated", "amended", "derived", "vision_only", "conflict", "not_stated"}
+        s = str(v or "stated").strip().lower()
+        return s if s in allowed else "stated"
+
+    @field_validator("evidence", mode="before")
+    @classmethod
+    def _norm_evidence(cls, v: object) -> list:
+        return v if isinstance(v, list) else []
 
 
 class PumpSpec(BaseModel):

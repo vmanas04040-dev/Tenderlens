@@ -15,7 +15,7 @@ from core.schema import PageBlock
 def _is_quarantined_sheet(sheet_title: str, sheet_state: str) -> tuple[bool, str]:
     """Check if a sheet is hidden or marked as draft/superseded."""
     if sheet_state != "visible":
-        return True, f"Sheet state is '{sheet_state}' (hidden)"
+        return True, f"Sheet state is '{sheet_state}'"
     lower = sheet_title.lower()
     for kw in config.QUARANTINE_SHEET_KEYWORDS:
         if kw in lower:
