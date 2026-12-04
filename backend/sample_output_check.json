@@ -1,0 +1,2198 @@
+{
+  "schema_version": "1.0",
+  "tender_id": "38e46b9bdffc6070",
+  "analyzed_at": "2026-12-04T14:46:08.080463Z",
+  "provider_used": "gemini",
+  "files": [
+    {
+      "filename": "Annex F existing pumps.pdf",
+      "sha256": "a1e9c6ee30c31bf13c8d915a81730f97a3fce4e408e42a8742985d82b08a21e0",
+      "file_type": "pdf",
+      "role": "ANNEXURE",
+      "pages": 1,
+      "status": "processed",
+      "notes": null
+    },
+    {
+      "filename": "Annex-A site data.pdf",
+      "sha256": "2eda80d7a310b221c81a9d6aee2b609183cdbde5376c657e209f0f57de639efb",
+      "file_type": "pdf",
+      "role": "ANNEXURE",
+      "pages": 2,
+      "status": "processed",
+      "notes": null
+    },
+    {
+      "filename": "AnnexB_RWQ_report.xlsx",
+      "sha256": "fdca6ce4663988e0c824c0ad041d069c45e204fcc0df6324922814b23339da88",
+      "file_type": "xlsx",
+      "role": "ANNEXURE",
+      "pages": 2,
+      "status": "processed",
+      "notes": null
+    },
+    {
+      "filename": "BOQ_Schedule-B.xlsx",
+      "sha256": "93ed1d7867687f2cc74f883b91ed6362c67b9713f0dd3cbdac13fe115143f081",
+      "file_type": "xlsx",
+      "role": "BOQ",
+      "pages": 4,
+      "status": "processed",
+      "notes": null
+    },
+    {
+      "filename": "Corrigendum_01_dt_01.12.2026.pdf",
+      "sha256": "99ac249526773c34786626972e7e3a5e8534386df92103188e8b4bdd8762c519",
+      "file_type": "pdf",
+      "role": "CORRIGENDUM",
+      "pages": 1,
+      "status": "processed",
+      "notes": null
+    },
+    {
+      "filename": "DMC-WTP-HYD-03.png",
+      "sha256": "15684a8a47182f0089425b0b68881556cc6608594551f042c6ad1810a5151bcb",
+      "file_type": "image",
+      "role": "DRAWING",
+      "pages": 1,
+      "status": "processed",
+      "notes": null
+    },
+    {
+      "filename": "HYD-05 clear water.jpg",
+      "sha256": "7851561706befdc37001de1c312e1c0fe80073990cdd9b9b4ce3dec553bff319",
+      "file_type": "image",
+      "role": "DRAWING",
+      "pages": 1,
+      "status": "processed",
+      "notes": null
+    },
+    {
+      "filename": "NIT_Tender_Document_WTP45_Vol-I.pdf",
+      "sha256": "931495c66d4a99651a287e4fb283a89529b6be4ffe40a1976fea72aaad829c41",
+      "file_type": "pdf",
+      "role": "ANNEXURE",
+      "pages": 26,
+      "status": "processed",
+      "notes": null
+    }
+  ],
+  "pumps": [
+    {
+      "pump_id": "DS-01",
+      "name": "Vertical turbine pump set",
+      "tags": [
+        "RWP-101",
+        "RWP-102",
+        "RWP-103",
+        "RWP-104"
+      ],
+      "family": "Vertical Turbine",
+      "qty": {
+        "total": 4,
+        "working": 3,
+        "standby": 1
+      },
+      "location": "Raw Water Pumping Station (Ravidhara Intake)",
+      "parameters": [
+        {
+          "key": "capacity",
+          "category": "hydraulic",
+          "value": 685,
+          "unit_original": "m3/hr",
+          "value_si": 685.0,
+          "unit_si": "m3/h",
+          "comparator": "exact",
+          "basis": "rated",
+          "status": "stated",
+          "was": null,
+          "evidence": [
+            {
+              "file": "BOQ_Schedule-B.xlsx",
+              "page_or_sheet": "Schedule-B",
+              "clause_or_cell": "Row 8",
+              "block_id": "BOQ_Schedule-B.xlsx::Schedule-B",
+              "quote": "Supply of vertical turbine pump set suitable for raw water, capacity 685 m3/hr against 52 m total head, with 160 kW (min.) HT motor, discharge head, column assembly, strainer, etc. complete as per Cl. 6.2 and Data Sheet DS-01.",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "key": "total_head",
+          "category": "hydraulic",
+          "value": 52,
+          "unit_original": "m",
+          "value_si": 52.0,
+          "unit_si": "m",
+          "comparator": "exact",
+          "basis": "rated",
+          "status": "stated",
+          "was": null,
+          "evidence": [
+            {
+              "file": "BOQ_Schedule-B.xlsx",
+              "page_or_sheet": "Schedule-B",
+              "clause_or_cell": "Row 8",
+              "block_id": "BOQ_Schedule-B.xlsx::Schedule-B",
+              "quote": "Supply of vertical turbine pump set suitable for raw water, capacity 685 m3/hr against 52 m total head, with 160 kW (min.) HT motor, discharge head, column assembly, strainer, etc. complete as per Cl. 6.2 and Data Sheet DS-01.",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "key": "motor_power",
+          "category": "driver",
+          "value": 160,
+          "unit_original": "kW",
+          "value_si": 160.0,
+          "unit_si": "kW",
+          "comparator": "min",
+          "basis": "rated",
+          "status": "stated",
+          "was": null,
+          "evidence": [
+            {
+              "file": "BOQ_Schedule-B.xlsx",
+              "page_or_sheet": "Schedule-B",
+              "clause_or_cell": "Row 8",
+              "block_id": "BOQ_Schedule-B.xlsx::Schedule-B",
+              "quote": "Supply of vertical turbine pump set suitable for raw water, capacity 685 m3/hr against 52 m total head, with 160 kW (min.) HT motor, discharge head, column assembly, strainer, etc. complete as per Cl. 6.2 and Data Sheet DS-01.",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "key": "quantity",
+          "category": "installation",
+          "value": 4,
+          "unit_original": "Nos",
+          "value_si": 4.0,
+          "unit_si": "nos",
+          "comparator": "exact",
+          "basis": "rated",
+          "status": "stated",
+          "was": null,
+          "evidence": [
+            {
+              "file": "BOQ_Schedule-B.xlsx",
+              "page_or_sheet": "Schedule-B",
+              "clause_or_cell": "Row 8",
+              "block_id": "BOQ_Schedule-B.xlsx::Schedule-B",
+              "quote": "Supply of vertical turbine pump set suitable for raw water, capacity 685 m3/hr against 52 m total head, with 160 kW (min.) HT motor, discharge head, column assembly, strainer, etc. complete as per Cl. 6.2 and Data Sheet DS-01.",
+              "verified": true
+            }
+          ]
+        }
+      ],
+      "special_requirements": [
+        "Dismantling of existing pump sets (Annexure-F) and handing over to DMC store.",
+        "Quantity variation of +/- 25% as per GCC Clause 4.7."
+      ]
+    },
+    {
+      "pump_id": "DS-02",
+      "name": "Horizontal split casing pump set",
+      "tags": [
+        "CWP-201",
+        "CWP-202",
+        "CWP-203"
+      ],
+      "family": "Horizontal Split Casing",
+      "qty": {
+        "total": 3,
+        "working": 2,
+        "standby": 1
+      },
+      "location": "Clear Water Pumping Station (WTP Kesarwadi)",
+      "parameters": [
+        {
+          "key": "rated_head",
+          "category": "hydraulic",
+          "value": "Rated head: 72 m; Operating head range: 68 m to 76 m",
+          "unit_original": "m",
+          "value_si": 72.0,
+          "unit_si": "m",
+          "comparator": "exact",
+          "basis": "rated",
+          "status": "amended",
+          "was": "68 m",
+          "evidence": [
+            {
+              "file": "Corrigendum_01_dt_01.12.2026.pdf",
+              "page_or_sheet": "Page 1",
+              "clause_or_cell": "Sr. 1",
+              "block_id": "Corrigendum_01_dt_01.12.2026.pdf::p1::table1",
+              "quote": "Rated head: 72 m; Operating head range: 68 m to 76 m",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "key": "operating_head_range",
+          "category": "hydraulic",
+          "value": "68 m to 76 m",
+          "unit_original": "m",
+          "value_si": null,
+          "unit_si": "m",
+          "comparator": "range",
+          "basis": "operating",
+          "status": "amended",
+          "was": "64 m to 72 m",
+          "evidence": [
+            {
+              "file": "Corrigendum_01_dt_01.12.2026.pdf",
+              "page_or_sheet": "Page 1",
+              "clause_or_cell": "Sr. 1",
+              "block_id": "Corrigendum_01_dt_01.12.2026.pdf::p1::table1",
+              "quote": "Rated head: 72 m; Operating head range: 68 m to 76 m",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "key": "capacity",
+          "category": "hydraulic",
+          "value": "285 LPS",
+          "unit_original": "LPS",
+          "value_si": 0.285,
+          "unit_si": "m3/s",
+          "comparator": "exact",
+          "basis": "rated",
+          "status": "stated",
+          "was": null,
+          "evidence": [
+            {
+              "file": "BOQ_Schedule-B.xlsx",
+              "page_or_sheet": "Schedule-B",
+              "clause_or_cell": "Row 16",
+              "block_id": "BOQ_Schedule-B.xlsx::Schedule-B",
+              "quote": "Supply of horizontal split casing pump set, 285 LPS at 68 m head with 280 kW, 3.3 kV motor, base frame, coupling as per Cl. 6.3 and DS-02.",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "key": "motor_power",
+          "category": "driver",
+          "value": "280 kW",
+          "unit_original": "kW",
+          "value_si": 280.0,
+          "unit_si": "kW",
+          "comparator": "exact",
+          "basis": "rated",
+          "status": "stated",
+          "was": null,
+          "evidence": [
+            {
+              "file": "BOQ_Schedule-B.xlsx",
+              "page_or_sheet": "Schedule-B",
+              "clause_or_cell": "Row 16",
+              "block_id": "BOQ_Schedule-B.xlsx::Schedule-B",
+              "quote": "Supply of horizontal split casing pump set, 285 LPS at 68 m head with 280 kW, 3.3 kV motor, base frame, coupling as per Cl. 6.3 and DS-02.",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "key": "motor_voltage",
+          "category": "driver",
+          "value": "3.3 kV",
+          "unit_original": "kV",
+          "value_si": 3300.0,
+          "unit_si": "V",
+          "comparator": "exact",
+          "basis": "rated",
+          "status": "stated",
+          "was": null,
+          "evidence": [
+            {
+              "file": "BOQ_Schedule-B.xlsx",
+              "page_or_sheet": "Schedule-B",
+              "clause_or_cell": "Row 16",
+              "block_id": "BOQ_Schedule-B.xlsx::Schedule-B",
+              "quote": "Supply of horizontal split casing pump set, 285 LPS at 68 m head with 280 kW, 3.3 kV motor, base frame, coupling as per Cl. 6.3 and DS-02.",
+              "verified": true
+            }
+          ]
+        }
+      ],
+      "special_requirements": [
+        "Location of Shivaji Nagar MBR revised; Full Supply Level revised from RL 312.00 to RL 316.00 as per Corrigendum No. 1."
+      ]
+    },
+    {
+      "pump_id": "DS-03",
+      "name": "Horizontal split casing backwash pump set",
+      "tags": [
+        "BWP-301",
+        "BWP-302"
+      ],
+      "family": "Horizontal Split Casing",
+      "qty": {
+        "total": 2,
+        "working": 1,
+        "standby": 1
+      },
+      "location": "Clear Water and Backwash Pumping Station (WTP Kesarwadi)",
+      "parameters": [
+        {
+          "key": "pump_type",
+          "category": "hydraulic",
+          "value": "NOT STATED IN TENDER",
+          "unit_original": null,
+          "value_si": null,
+          "unit_si": null,
+          "comparator": "exact",
+          "basis": "rated",
+          "status": "not_stated",
+          "was": null,
+          "evidence": [
+            {
+              "file": "BOQ_Schedule-B.xlsx",
+              "page_or_sheet": "Schedule-B",
+              "clause_or_cell": "Row 18",
+              "block_id": "",
+              "quote": "Supply of horizontal split casing backwash pump set, 1620 m3/hr at 18 m, with 132 kW 415 V motor and soft starter, as per DS-03.",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "key": "capacity",
+          "category": "hydraulic",
+          "value": 1620.0,
+          "unit_original": "m3/hr",
+          "value_si": 1620.0,
+          "unit_si": "m3/h",
+          "comparator": "exact",
+          "basis": "rated",
+          "status": "stated",
+          "was": null,
+          "evidence": [
+            {
+              "file": "BOQ_Schedule-B.xlsx",
+              "page_or_sheet": "Schedule-B",
+              "clause_or_cell": "Row 18",
+              "block_id": "",
+              "quote": "Supply of horizontal split casing backwash pump set, 1620 m3/hr at 18 m, with 132 kW 415 V motor and soft starter, as per DS-03.",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "key": "total_head",
+          "category": "hydraulic",
+          "value": 18.0,
+          "unit_original": "m",
+          "value_si": 18.0,
+          "unit_si": "m",
+          "comparator": "exact",
+          "basis": "rated",
+          "status": "stated",
+          "was": null,
+          "evidence": [
+            {
+              "file": "BOQ_Schedule-B.xlsx",
+              "page_or_sheet": "Schedule-B",
+              "clause_or_cell": "Row 18",
+              "block_id": "",
+              "quote": "Supply of horizontal split casing backwash pump set, 1620 m3/hr at 18 m, with 132 kW 415 V motor and soft starter, as per DS-03.",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "key": "motor_power",
+          "category": "driver",
+          "value": 132.0,
+          "unit_original": "kW",
+          "value_si": 132.0,
+          "unit_si": "kW",
+          "comparator": "exact",
+          "basis": "rated",
+          "status": "stated",
+          "was": null,
+          "evidence": [
+            {
+              "file": "BOQ_Schedule-B.xlsx",
+              "page_or_sheet": "Schedule-B",
+              "clause_or_cell": "Row 18",
+              "block_id": "",
+              "quote": "Supply of horizontal split casing backwash pump set, 1620 m3/hr at 18 m, with 132 kW 415 V motor and soft starter, as per DS-03.",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "key": "motor_voltage",
+          "category": "driver",
+          "value": 415.0,
+          "unit_original": "V",
+          "value_si": 415.0,
+          "unit_si": "V",
+          "comparator": "exact",
+          "basis": "rated",
+          "status": "stated",
+          "was": null,
+          "evidence": [
+            {
+              "file": "BOQ_Schedule-B.xlsx",
+              "page_or_sheet": "Schedule-B",
+              "clause_or_cell": "Row 18",
+              "block_id": "",
+              "quote": "Supply of horizontal split casing backwash pump set, 1620 m3/hr at 18 m, with 132 kW 415 V motor and soft starter, as per DS-03.",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "key": "driver_starter",
+          "category": "driver",
+          "value": "soft starter",
+          "unit_original": null,
+          "value_si": null,
+          "unit_si": null,
+          "comparator": "exact",
+          "basis": "rated",
+          "status": "stated",
+          "was": null,
+          "evidence": [
+            {
+              "file": "BOQ_Schedule-B.xlsx",
+              "page_or_sheet": "Schedule-B",
+              "clause_or_cell": "Row 18",
+              "block_id": "",
+              "quote": "Supply of horizontal split casing backwash pump set, 1620 m3/hr at 18 m, with 132 kW 415 V motor and soft starter, as per DS-03.",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "key": "quantity",
+          "category": "installation",
+          "value": 2.0,
+          "unit_original": "Nos",
+          "value_si": 2.0,
+          "unit_si": "Nos",
+          "comparator": "exact",
+          "basis": "rated",
+          "status": "stated",
+          "was": null,
+          "evidence": [
+            {
+              "file": "BOQ_Schedule-B.xlsx",
+              "page_or_sheet": "Schedule-B",
+              "clause_or_cell": "Row 18",
+              "block_id": "",
+              "quote": "Supply of horizontal split casing backwash pump set, 1620 m3/hr at 18 m, with 132 kW 415 V motor and soft starter, as per DS-03.",
+              "verified": true
+            },
+            {
+              "file": "BOQ_Schedule-B.xlsx",
+              "page_or_sheet": "Schedule-B",
+              "clause_or_cell": "Row 19",
+              "block_id": "",
+              "quote": "Erection, testing and commissioning of item B.3.",
+              "verified": true
+            }
+          ]
+        }
+      ],
+      "special_requirements": []
+    },
+    {
+      "pump_id": "DS-04",
+      "name": "PAC dosing pump",
+      "tags": [],
+      "family": "Dosing Pump",
+      "qty": {
+        "total": 3,
+        "working": null,
+        "standby": null
+      },
+      "location": "Chemical House",
+      "parameters": [
+        {
+          "key": "pump_type",
+          "category": "hydraulic",
+          "value": "PAC dosing pump",
+          "unit_original": null,
+          "value_si": null,
+          "unit_si": null,
+          "comparator": "exact",
+          "basis": "rated",
+          "status": "stated",
+          "was": null,
+          "evidence": [
+            {
+              "file": "BOQ_Schedule-B.xlsx",
+              "page_or_sheet": "Schedule-B",
+              "clause_or_cell": "Row 24",
+              "block_id": "BOQ_Schedule-B.xlsx::Schedule-B",
+              "quote": "Supply of PAC dosing pump, 0 - 250 LPH, 6 kg/cm2 (g), PVDF liquid end, with accessories as per Cl. 6.4 and DS-04.",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "key": "capacity",
+          "category": "hydraulic",
+          "value": "Capacity: 0 - 315 LPH (adjustable)",
+          "unit_original": "LPH",
+          "value_si": 0.0875,
+          "unit_si": "m3/s",
+          "comparator": "range",
+          "basis": "rated",
+          "status": "amended",
+          "was": "0 - 250 LPH",
+          "evidence": [
+            {
+              "file": "Corrigendum_01_dt_01.12.2026.pdf",
+              "page_or_sheet": "Page 1",
+              "clause_or_cell": "Sr. 2",
+              "block_id": "Corrigendum_01_dt_01.12.2026.pdf::p1::text",
+              "quote": "Capacity: 0 - 315 LPH (adjustable)",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "key": "discharge_pressure",
+          "category": "hydraulic",
+          "value": "6 kg/cm2 (g)",
+          "unit_original": "kg/cm2 (g)",
+          "value_si": 588400.0,
+          "unit_si": "Pa",
+          "comparator": "exact",
+          "basis": "rated",
+          "status": "stated",
+          "was": null,
+          "evidence": [
+            {
+              "file": "BOQ_Schedule-B.xlsx",
+              "page_or_sheet": "Schedule-B",
+              "clause_or_cell": "Row 24",
+              "block_id": "BOQ_Schedule-B.xlsx::Schedule-B",
+              "quote": "Supply of PAC dosing pump, 0 - 250 LPH, 6 kg/cm2 (g), PVDF liquid end, with accessories as per Cl. 6.4 and DS-04.",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "key": "liquid_end_material",
+          "category": "moc",
+          "value": "PVDF",
+          "unit_original": null,
+          "value_si": null,
+          "unit_si": null,
+          "comparator": "exact",
+          "basis": "rated",
+          "status": "stated",
+          "was": null,
+          "evidence": [
+            {
+              "file": "BOQ_Schedule-B.xlsx",
+              "page_or_sheet": "Schedule-B",
+              "clause_or_cell": "Row 24",
+              "block_id": "BOQ_Schedule-B.xlsx::Schedule-B",
+              "quote": "Supply of PAC dosing pump, 0 - 250 LPH, 6 kg/cm2 (g), PVDF liquid end, with accessories as per Cl. 6.4 and DS-04.",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "key": "quantity",
+          "category": "installation",
+          "value": 3,
+          "unit_original": "Nos",
+          "value_si": 3.0,
+          "unit_si": "Nos",
+          "comparator": "exact",
+          "basis": "rated",
+          "status": "stated",
+          "was": null,
+          "evidence": [
+            {
+              "file": "BOQ_Schedule-B.xlsx",
+              "page_or_sheet": "Schedule-B",
+              "clause_or_cell": "Row 24",
+              "block_id": "BOQ_Schedule-B.xlsx::Schedule-B",
+              "quote": "Supply of PAC dosing pump, 0 - 250 LPH, 6 kg/cm2 (g), PVDF liquid end, with accessories as per Cl. 6.4 and DS-04.",
+              "verified": true
+            }
+          ]
+        }
+      ],
+      "special_requirements": [
+        "Quantities are subject to variation of +/- 25% as per GCC Clause 4.7.",
+        "If the total quoted amount of the L-1 bidder is more than 15% below the estimated cost put to tender, the bidder shall furnish an Additional Performance Security equal to the difference between the estimated cost less 15% and the quoted amount, within 8 days of intimation."
+      ]
+    },
+    {
+      "pump_id": "DS-05",
+      "name": "Submersible non-clog pump",
+      "tags": [],
+      "family": "Submersible",
+      "qty": {
+        "total": 2,
+        "working": null,
+        "standby": null
+      },
+      "location": "Wash Water Recovery System",
+      "parameters": [
+        {
+          "key": "pump_type",
+          "category": "installation",
+          "value": "Submersible non-clog pump",
+          "unit_original": null,
+          "value_si": null,
+          "unit_si": null,
+          "comparator": "exact",
+          "basis": "rated",
+          "status": "stated",
+          "was": null,
+          "evidence": [
+            {
+              "file": "BOQ_Schedule-B.xlsx",
+              "page_or_sheet": "Schedule-B",
+              "clause_or_cell": "Row 28: D.1",
+              "block_id": "",
+              "quote": "Supply of submersible non-clog pump 120 m3/hr x 22 m with 15 kW motor, auto-coupling, guide rails as per DS-05.",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "key": "capacity",
+          "category": "hydraulic",
+          "value": "120 m3/hr",
+          "unit_original": "m3/hr",
+          "value_si": 0.0333333,
+          "unit_si": "m3/s",
+          "comparator": "exact",
+          "basis": "rated",
+          "status": "stated",
+          "was": null,
+          "evidence": [
+            {
+              "file": "BOQ_Schedule-B.xlsx",
+              "page_or_sheet": "Schedule-B",
+              "clause_or_cell": "Row 28: D.1",
+              "block_id": "",
+              "quote": "Supply of submersible non-clog pump 120 m3/hr x 22 m with 15 kW motor, auto-coupling, guide rails as per DS-05.",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "key": "total_head",
+          "category": "hydraulic",
+          "value": "22 m",
+          "unit_original": "m",
+          "value_si": 22.0,
+          "unit_si": "m",
+          "comparator": "exact",
+          "basis": "rated",
+          "status": "stated",
+          "was": null,
+          "evidence": [
+            {
+              "file": "BOQ_Schedule-B.xlsx",
+              "page_or_sheet": "Schedule-B",
+              "clause_or_cell": "Row 28: D.1",
+              "block_id": "",
+              "quote": "Supply of submersible non-clog pump 120 m3/hr x 22 m with 15 kW motor, auto-coupling, guide rails as per DS-05.",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "key": "motor_power",
+          "category": "driver",
+          "value": "15 kW",
+          "unit_original": "kW",
+          "value_si": 15.0,
+          "unit_si": "kW",
+          "comparator": "min",
+          "basis": "rated",
+          "status": "stated",
+          "was": null,
+          "evidence": [
+            {
+              "file": "BOQ_Schedule-B.xlsx",
+              "page_or_sheet": "Schedule-B",
+              "clause_or_cell": "Row 28: D.1",
+              "block_id": "",
+              "quote": "Supply of submersible non-clog pump 120 m3/hr x 22 m with 15 kW motor, auto-coupling, guide rails as per DS-05.",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "key": "quantity",
+          "category": "installation",
+          "value": 2,
+          "unit_original": "Nos",
+          "value_si": 2.0,
+          "unit_si": "Nos",
+          "comparator": "exact",
+          "basis": "rated",
+          "status": "stated",
+          "was": null,
+          "evidence": [
+            {
+              "file": "BOQ_Schedule-B.xlsx",
+              "page_or_sheet": "Schedule-B",
+              "clause_or_cell": "Row 28: D.1",
+              "block_id": "",
+              "quote": "Supply of submersible non-clog pump 120 m3/hr x 22 m with 15 kW motor, auto-coupling, guide rails as per DS-05.",
+              "verified": true
+            }
+          ]
+        }
+      ],
+      "special_requirements": [
+        "Data Sheet DS-05 is not explicitly detailed in the text excerpts and relies on BOQ summary references.",
+        "Quantity is 2 Nos (as per BOQ Item D.1)."
+      ]
+    },
+    {
+      "pump_id": "DS-06",
+      "name": "Main electric fire pump",
+      "tags": [],
+      "family": "Fire Pump",
+      "qty": {
+        "total": 1,
+        "working": null,
+        "standby": null
+      },
+      "location": "Fire Fighting System",
+      "parameters": [
+        {
+          "key": "capacity",
+          "category": "hydraulic",
+          "value": 2850,
+          "unit_original": "LPM",
+          "value_si": 171.0,
+          "unit_si": "m3/h",
+          "comparator": "exact",
+          "basis": "rated",
+          "status": "stated",
+          "was": null,
+          "evidence": [
+            {
+              "file": "BOQ_Schedule-B.xlsx",
+              "page_or_sheet": "Schedule-B",
+              "clause_or_cell": "Row 31",
+              "block_id": "",
+              "quote": "Main electric fire pump 2850 LPM at 70 MWC, 55 kW motor (DS-06).",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "key": "total_head",
+          "category": "hydraulic",
+          "value": 70,
+          "unit_original": "MWC",
+          "value_si": 70.0,
+          "unit_si": "m",
+          "comparator": "exact",
+          "basis": "rated",
+          "status": "stated",
+          "was": null,
+          "evidence": [
+            {
+              "file": "BOQ_Schedule-B.xlsx",
+              "page_or_sheet": "Schedule-B",
+              "clause_or_cell": "Row 31",
+              "block_id": "",
+              "quote": "Main electric fire pump 2850 LPM at 70 MWC, 55 kW motor (DS-06).",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "key": "motor_power",
+          "category": "driver",
+          "value": 55,
+          "unit_original": "kW",
+          "value_si": 55.0,
+          "unit_si": "kW",
+          "comparator": "exact",
+          "basis": "rated",
+          "status": "stated",
+          "was": null,
+          "evidence": [
+            {
+              "file": "BOQ_Schedule-B.xlsx",
+              "page_or_sheet": "Schedule-B",
+              "clause_or_cell": "Row 31",
+              "block_id": "",
+              "quote": "Main electric fire pump 2850 LPM at 70 MWC, 55 kW motor (DS-06).",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "key": "quantity",
+          "category": "installation",
+          "value": 1,
+          "unit_original": "No",
+          "value_si": 1.0,
+          "unit_si": "No",
+          "comparator": "exact",
+          "basis": "rated",
+          "status": "stated",
+          "was": null,
+          "evidence": [
+            {
+              "file": "BOQ_Schedule-B.xlsx",
+              "page_or_sheet": "Schedule-B",
+              "clause_or_cell": "Row 31",
+              "block_id": "",
+              "quote": "Main electric fire pump 2850 LPM at 70 MWC, 55 kW motor (DS-06).",
+              "verified": true
+            }
+          ]
+        }
+      ],
+      "special_requirements": [
+        "Item descriptions are abridged. Complete specifications are provided in Section VI and Data Sheets in Section VII of Volume I."
+      ]
+    },
+    {
+      "pump_id": "DS-07",
+      "name": "Diesel engine driven fire pump",
+      "tags": [],
+      "family": "Fire Pump",
+      "qty": {
+        "total": 1,
+        "working": null,
+        "standby": null
+      },
+      "location": "Fire Fighting System",
+      "parameters": [
+        {
+          "key": "capacity",
+          "category": "hydraulic",
+          "value": "NOT STATED IN TENDER",
+          "unit_original": null,
+          "value_si": null,
+          "unit_si": null,
+          "comparator": "exact",
+          "basis": "rated",
+          "status": "not_stated",
+          "was": null,
+          "evidence": [
+            {
+              "file": "BOQ_Schedule-B.xlsx",
+              "page_or_sheet": "Schedule-B",
+              "clause_or_cell": "Row 32",
+              "block_id": "BOQ_Schedule-B.xlsx::Schedule-B",
+              "quote": "Diesel engine driven fire pump 2850 LPM at 70 MWC (DS-07).",
+              "verified": true
+            }
+          ]
+        }
+      ],
+      "special_requirements": []
+    },
+    {
+      "pump_id": "DS-08",
+      "name": "Jockey pump",
+      "tags": [],
+      "family": "Fire Pump",
+      "qty": {
+        "total": 1,
+        "working": null,
+        "standby": null
+      },
+      "location": "Fire Fighting System",
+      "parameters": [
+        {
+          "key": "capacity",
+          "category": "hydraulic",
+          "value": "180 LPM",
+          "unit_original": "LPM",
+          "value_si": 0.003,
+          "unit_si": "m3/s",
+          "comparator": "exact",
+          "basis": "rated",
+          "status": "stated",
+          "was": null,
+          "evidence": [
+            {
+              "file": "BOQ_Schedule-B.xlsx",
+              "page_or_sheet": "Schedule-B",
+              "clause_or_cell": "Row 33",
+              "block_id": "",
+              "quote": "Jockey pump 180 LPM at 80 MWC, 7.5 kW motor (DS-08).",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "key": "total_head",
+          "category": "hydraulic",
+          "value": "80 MWC",
+          "unit_original": "MWC",
+          "value_si": 80.0,
+          "unit_si": "m",
+          "comparator": "exact",
+          "basis": "rated",
+          "status": "stated",
+          "was": null,
+          "evidence": [
+            {
+              "file": "BOQ_Schedule-B.xlsx",
+              "page_or_sheet": "Schedule-B",
+              "clause_or_cell": "Row 33",
+              "block_id": "",
+              "quote": "Jockey pump 180 LPM at 80 MWC, 7.5 kW motor (DS-08).",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "key": "motor_power",
+          "category": "driver",
+          "value": "7.5 kW",
+          "unit_original": "kW",
+          "value_si": 7.5,
+          "unit_si": "kW",
+          "comparator": "exact",
+          "basis": "rated",
+          "status": "stated",
+          "was": null,
+          "evidence": [
+            {
+              "file": "BOQ_Schedule-B.xlsx",
+              "page_or_sheet": "Schedule-B",
+              "clause_or_cell": "Row 33",
+              "block_id": "",
+              "quote": "Jockey pump 180 LPM at 80 MWC, 7.5 kW motor (DS-08).",
+              "verified": true
+            }
+          ]
+        }
+      ],
+      "special_requirements": [
+        "If the total quoted amount of the L-1 bidder is more than 15% below the estimated cost put to tender, the bidder shall furnish an Additional Performance Security equal to the difference between the estimated cost less 15% and the quoted amount, within 8 days of intimation."
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "id": "COND-01",
+      "category": "deposit_emd",
+      "severity": "CRITICAL",
+      "title": "Additional Performance Security for Low Bids",
+      "detail": "If the total quoted amount of the L-1 bidder is more than 15% below the estimated cost put to tender, the bidder shall furnish an Additional Performance Security equal to the difference between the estimated cost less 15% and the quoted amount, within 8 days of intimation, failing which the bid shall be rejected and EMD forfeited.",
+      "amount_inr": null,
+      "deadline_iso": null,
+      "status": "stated",
+      "was": null,
+      "evidence": [
+        {
+          "file": "BOQ_Schedule-B.xlsx",
+          "page_or_sheet": "Notes",
+          "clause_or_cell": "Row 7",
+          "block_id": "BOQ_Schedule-B.xlsx::Notes",
+          "quote": "If the total quoted amount of the L-1 bidder is more than 15% below the estimated cost put to tender, the bidder shall furnish an Additional Performance Security equal to the difference between the estimated cost less 15% and the quoted amount, within 8 days of intimation, failing which the bid shall be rejected and EMD forfeited.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "COND-02",
+      "category": "deadline",
+      "severity": "CRITICAL",
+      "title": "Extended Last Date of Bid Submission",
+      "detail": "Last date of bid submission: 29-12-2026, 15:00 hrs; Technical bid opening: 31-12-2026, 15:30 hrs (Amended via Corrigendum_01_dt_01.12.2026.pdf)",
+      "amount_inr": null,
+      "deadline_iso": "2026-12-29T15:00:00",
+      "status": "amended",
+      "was": "Last date of bid submission: 15-12-2026, 15:00 hrs",
+      "evidence": [
+        {
+          "file": "Corrigendum_01_dt_01.12.2026.pdf",
+          "page_or_sheet": "Page 1",
+          "clause_or_cell": "Sr. 3",
+          "block_id": "Corrigendum_01_dt_01.12.2026.pdf::p1::text",
+          "quote": "Last date of bid submission: 15-12-2026, 15:00 hrs; Technical bid opening: 17-12-2026, 15:30 hrs | Last date of bid submission: 29-12-2026, 15:00 hrs; Technical bid opening: 31-12-2026, 15:30 hrs",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "COND-03",
+      "category": "deadline",
+      "severity": "CRITICAL",
+      "title": "Technical Bid Opening Date",
+      "detail": "Last date of bid submission: 29-12-2026, 15:00 hrs; Technical bid opening: 31-12-2026, 15:30 hrs (Amended via Corrigendum_01_dt_01.12.2026.pdf)",
+      "amount_inr": null,
+      "deadline_iso": "2026-12-31T15:30:00",
+      "status": "amended",
+      "was": "Technical bid opening: 17-12-2026, 15:30 hrs",
+      "evidence": [
+        {
+          "file": "Corrigendum_01_dt_01.12.2026.pdf",
+          "page_or_sheet": "Page 1",
+          "clause_or_cell": "Sr. 3",
+          "block_id": "Corrigendum_01_dt_01.12.2026.pdf::p1::text",
+          "quote": "Last date of bid submission: 15-12-2026, 15:00 hrs; Technical bid opening: 17-12-2026, 15:30 hrs | Last date of bid submission: 29-12-2026, 15:00 hrs; Technical bid opening: 31-12-2026, 15:30 hrs",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "COND-04",
+      "category": "submission_docs",
+      "severity": "CRITICAL",
+      "title": "Mandatory Upload of Signed Corrigendum",
+      "detail": "Bidders shall upload a signed copy of Corrigendum No. 1 along with the technical bid as a token of acceptance.",
+      "amount_inr": null,
+      "deadline_iso": null,
+      "status": "stated",
+      "was": null,
+      "evidence": [
+        {
+          "file": "Corrigendum_01_dt_01.12.2026.pdf",
+          "page_or_sheet": "Page 1",
+          "clause_or_cell": "Footer note",
+          "block_id": "Corrigendum_01_dt_01.12.2026.pdf::p1::text",
+          "quote": "Bidders shall upload a signed copy of this corrigendum along with the technical bid as a token of acceptance.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "COND-05",
+      "category": "site_delivery",
+      "severity": "ROUTINE",
+      "title": "Site Access Limitations during Monsoon",
+      "detail": "Metalled road up to WTP; 1.1 km kuchha road to intake is not motorable for heavy vehicles during July-September.",
+      "amount_inr": null,
+      "deadline_iso": null,
+      "status": "stated",
+      "was": null,
+      "evidence": [
+        {
+          "file": "Annex-A site data.pdf",
+          "page_or_sheet": "Page 1",
+          "clause_or_cell": "Sr. 5",
+          "block_id": "Annex-A site data.pdf::p1::vision",
+          "quote": "Approach | Metalled road up to WTP; 1.1 km kuchha road to intake (not motorable for heavy vehicles during July-September)",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "COND-06",
+      "category": "payment_contract",
+      "severity": "IMPORTANT",
+      "title": "Rates Inclusive of Transport and Storage",
+      "detail": "Rates shall be inclusive of packing, forwarding, freight, transit insurance, unloading and storage at site.",
+      "amount_inr": null,
+      "deadline_iso": null,
+      "status": "stated",
+      "was": null,
+      "evidence": [
+        {
+          "file": "BOQ_Schedule-B.xlsx",
+          "page_or_sheet": "Notes",
+          "clause_or_cell": "Row 5",
+          "block_id": "BOQ_Schedule-B.xlsx::Notes",
+          "quote": "4. Rates shall be inclusive of packing, forwarding, freight, transit insurance, unloading and storage at site.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "COND-07",
+      "category": "deposit_emd",
+      "severity": "CRITICAL",
+      "title": "Earnest Money Deposit (EMD)",
+      "detail": "Bidder shall furnish EMD of Rs. 18,50,000/- through online payment or Bank Guarantee of a Scheduled Bank. MSEs registered with NSIC / Udyam are exempted upon submission of valid certificate.",
+      "amount_inr": 1850000.0,
+      "deadline_iso": null,
+      "status": "stated",
+      "was": null,
+      "evidence": [
+        {
+          "file": "NIT_Tender_Document_WTP45_Vol-I.pdf",
+          "page_or_sheet": "Page 3",
+          "clause_or_cell": "Section I",
+          "block_id": "NIT_Tender_Document_WTP45_Vol-I.pdf::p3::table1",
+          "quote": "Earnest Money Deposit (EMD) | Rs. 18,50,000/- (Rupees Eighteen Lakh Fifty Thousand only) through online payment / Bank Guarantee of a Scheduled Bank",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "COND-08",
+      "category": "other",
+      "severity": "CRITICAL",
+      "title": "Cost of Tender Document",
+      "detail": "Cost of Tender Document is Rs. 25,000/- plus GST @ 18% (non-refundable).",
+      "amount_inr": 25000.0,
+      "deadline_iso": null,
+      "status": "stated",
+      "was": null,
+      "evidence": [
+        {
+          "file": "NIT_Tender_Document_WTP45_Vol-I.pdf",
+          "page_or_sheet": "Page 3",
+          "clause_or_cell": "Section I",
+          "block_id": "NIT_Tender_Document_WTP45_Vol-I.pdf::p3::table1",
+          "quote": "Cost of Tender Document | Rs. 25,000/- plus GST @ 18% (non-refundable)",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "COND-09",
+      "category": "deadline",
+      "severity": "CRITICAL",
+      "title": "Last Date and Time of Online Bid Submission",
+      "detail": "Last date of bid submission: 29-12-2026, 15:00 hrs; Technical bid opening: 31-12-2026, 15:30 hrs (Amended via Corrigendum_01_dt_01.12.2026.pdf)",
+      "amount_inr": null,
+      "deadline_iso": "2026-12-29T15:00:00",
+      "status": "amended",
+      "was": "15-12-2026, 15:00 hrs",
+      "evidence": [
+        {
+          "file": "Corrigendum_01_dt_01.12.2026.pdf",
+          "page_or_sheet": "Page 1",
+          "clause_or_cell": "Section I, Clause 1.4",
+          "block_id": "Corrigendum_01_dt_01.12.2026.pdf::p1::table1",
+          "quote": "Last date of bid submission: 29-12-2026, 15:00 hrs; Technical bid opening: 31-12-2026, 15:30 hrs",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "COND-10",
+      "category": "deadline",
+      "severity": "IMPORTANT",
+      "title": "Technical Bid Opening Date",
+      "detail": "Last date of bid submission: 29-12-2026, 15:00 hrs; Technical bid opening: 31-12-2026, 15:30 hrs (Amended via Corrigendum_01_dt_01.12.2026.pdf)",
+      "amount_inr": null,
+      "deadline_iso": "2026-12-31T15:30:00",
+      "status": "amended",
+      "was": "17-12-2026, 15:30 hrs",
+      "evidence": [
+        {
+          "file": "Corrigendum_01_dt_01.12.2026.pdf",
+          "page_or_sheet": "Page 1",
+          "clause_or_cell": "Section I, Clause 1.4",
+          "block_id": "Corrigendum_01_dt_01.12.2026.pdf::p1::table1",
+          "quote": "Last date of bid submission: 29-12-2026, 15:00 hrs; Technical bid opening: 31-12-2026, 15:30 hrs",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "COND-11",
+      "category": "submission_docs",
+      "severity": "CRITICAL",
+      "title": "Physical Submission of EMD, Tender Fee and Documents",
+      "detail": "Submission of EMD, tender fee and documents in physical form must be done within 3 working days after the last date of bid submission.",
+      "amount_inr": null,
+      "deadline_iso": null,
+      "status": "stated",
+      "was": null,
+      "evidence": [
+        {
+          "file": "NIT_Tender_Document_WTP45_Vol-I.pdf",
+          "page_or_sheet": "Page 3",
+          "clause_or_cell": "Clause 1.4",
+          "block_id": "NIT_Tender_Document_WTP45_Vol-I.pdf::p3::table2",
+          "quote": "Submission of EMD, tender fee and documents in physical form | Within 3 working days after last date of bid submission",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "COND-12",
+      "category": "eligibility",
+      "severity": "CRITICAL",
+      "title": "Prohibition of Conditional Bids and Physical Bids",
+      "detail": "Bids shall be submitted online only. Physical bids shall not be accepted under any circumstances. Conditional bids shall be summarily rejected.",
+      "amount_inr": null,
+      "deadline_iso": null,
+      "status": "stated",
+      "was": null,
+      "evidence": [
+        {
+          "file": "NIT_Tender_Document_WTP45_Vol-I.pdf",
+          "page_or_sheet": "Page 3",
+          "clause_or_cell": "Clause 1.5.1 & 1.5.3",
+          "block_id": "NIT_Tender_Document_WTP45_Vol-I.pdf::p3::text",
+          "quote": "Bids shall be submitted online only. Physical bids shall not be accepted under any circumstances. Conditional bids shall be summarily rejected.",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "COND-13",
+      "category": "eligibility",
+      "severity": "CRITICAL",
+      "title": "Mandatory Digital Signature Certificate (DSC)",
+      "detail": "Bidders shall possess a valid Class III Digital Signature Certificate (DSC) issued by a licensed Certifying Authority for participating in the e-tendering process.",
+      "amount_inr": null,
+      "deadline_iso": null,
+      "status": "stated",
+      "was": null,
+      "evidence": [
+        {
+          "file": "NIT_Tender_Document_WTP45_Vol-I.pdf",
+          "page_or_sheet": "Page 3",
+          "clause_or_cell": "Clause 1.5.2",
+          "block_id": "NIT_Tender_Document_WTP45_Vol-I.pdf::p3::text",
+          "quote": "Bidders shall possess a valid Class III Digital Signature Certificate (DSC) issued by a licensed Certifying Authority for participating in the e-tendering process.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "COND-14",
+      "category": "site_delivery",
+      "severity": "ROUTINE",
+      "title": "Mandatory Site Visit",
+      "detail": "Bidders are advised to visit the site of work at Ravidhara intake and WTP Kesarwadi before submission of bid. No claim on account of ignorance of site conditions shall be entertained.",
+      "amount_inr": null,
+      "deadline_iso": null,
+      "status": "stated",
+      "was": null,
+      "evidence": [
+        {
+          "file": "NIT_Tender_Document_WTP45_Vol-I.pdf",
+          "page_or_sheet": "Page 3",
+          "clause_or_cell": "Clause 1.5.4",
+          "block_id": "NIT_Tender_Document_WTP45_Vol-I.pdf::p3::text",
+          "quote": "Bidders are advised to visit the site of work at Ravidhara intake and WTP Kesarwadi before submission of bid. No claim on account of ignorance of site conditions shall be entertained.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "COND-15",
+      "category": "penalty_ld",
+      "severity": "CRITICAL",
+      "title": "Blacklisting and EMD Forfeiture for Forged Documents",
+      "detail": "Any bidder found to have submitted forged or false documents shall be blacklisted for a period of three years and the EMD shall be forfeited.",
+      "amount_inr": null,
+      "deadline_iso": null,
+      "status": "stated",
+      "was": null,
+      "evidence": [
+        {
+          "file": "NIT_Tender_Document_WTP45_Vol-I.pdf",
+          "page_or_sheet": "Page 4",
+          "clause_or_cell": "Clause 1.5.8",
+          "block_id": "NIT_Tender_Document_WTP45_Vol-I.pdf::p4::text",
+          "quote": "Any bidder found to have submitted forged or false documents shall be blacklisted for a period of three years and the EMD shall be forfeited.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "COND-16",
+      "category": "payment_contract",
+      "severity": "IMPORTANT",
+      "title": "Type of Contract",
+      "detail": "Item rate contract (Supply portion on item rate; Erection, Testing & Commissioning on item rate).",
+      "amount_inr": null,
+      "deadline_iso": null,
+      "status": "stated",
+      "was": null,
+      "evidence": [
+        {
+          "file": "NIT_Tender_Document_WTP45_Vol-I.pdf",
+          "page_or_sheet": "Page 3",
+          "clause_or_cell": "Section I",
+          "block_id": "NIT_Tender_Document_WTP45_Vol-I.pdf::p3::table1",
+          "quote": "Type of Contract | Item rate contract (Supply portion on item rate; Erection, Testing & Commissioning on item rate)",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "COND-17",
+      "category": "deadline",
+      "severity": "IMPORTANT",
+      "title": "Bid Validity Period",
+      "detail": "Last date of bid submission: 29-12-2026, 15:00 hrs; Technical bid opening: 31-12-2026, 15:30 hrs (Amended via Corrigendum_01_dt_01.12.2026.pdf)",
+      "amount_inr": null,
+      "deadline_iso": null,
+      "status": "amended",
+      "was": "Last date of bid submission: 15-12-2026, 15:00 hrs; Technical bid opening: 17-12-2026, 15:30 hrs",
+      "evidence": [
+        {
+          "file": "NIT_Tender_Document_WTP45_Vol-I.pdf",
+          "page_or_sheet": "Page 3",
+          "clause_or_cell": "Section I",
+          "block_id": "NIT_Tender_Document_WTP45_Vol-I.pdf::p3::table1",
+          "quote": "Bid Validity | 180 days from the last date of bid submission",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "COND-18",
+      "category": "other",
+      "severity": "IMPORTANT",
+      "title": "Defect Liability Period and Operation & Maintenance",
+      "detail": "Defect Liability Period is 24 months from successful commissioning. Comprehensive operation and maintenance is required for 12 months after commissioning.",
+      "amount_inr": null,
+      "deadline_iso": null,
+      "status": "stated",
+      "was": null,
+      "evidence": [
+        {
+          "file": "NIT_Tender_Document_WTP45_Vol-I.pdf",
+          "page_or_sheet": "Page 3",
+          "clause_or_cell": "Section I",
+          "block_id": "NIT_Tender_Document_WTP45_Vol-I.pdf::p3::table1",
+          "quote": "Defect Liability Period | 24 (Twenty Four) months from the date of successful commissioning\nOperation & Maintenance | 12 (Twelve) comprehensive operation and maintenance after commissioning",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "COND-19",
+      "category": "submission_docs",
+      "severity": "CRITICAL",
+      "title": "Two Envelope System Structure",
+      "detail": "The bid shall be submitted in two envelopes: Envelope-I (Technical Bid) containing qualification documents, technical data, Guaranteed Technical Particulars and Schedule of Deviations; Envelope-II (Price Bid) containing the priced BOQ.",
+      "amount_inr": null,
+      "deadline_iso": null,
+      "status": "stated",
+      "was": null,
+      "evidence": [
+        {
+          "file": "NIT_Tender_Document_WTP45_Vol-I.pdf",
+          "page_or_sheet": "Page 4",
+          "clause_or_cell": "Clause 1.5.7",
+          "block_id": "NIT_Tender_Document_WTP45_Vol-I.pdf::p4::text",
+          "quote": "The bid shall be submitted in two envelopes: Envelope-I (Technical Bid) containing qualification documents, technical data, Guaranteed Technical Particulars and Schedule of Deviations; Envelope-II (Price Bid) containing the priced BOQ in the format provided.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "COND-20",
+      "category": "deposit_emd",
+      "severity": "CRITICAL",
+      "title": "EMD Forfeiture Conditions",
+      "detail": "The EMD shall be forfeited if the bidder withdraws or modifies the bid during the period of validity, fails to sign the agreement or furnish performance security within the stipulated period, or is found to have submitted false information.",
+      "amount_inr": null,
+      "deadline_iso": null,
+      "status": "stated",
+      "was": null,
+      "evidence": [
+        {
+          "file": "NIT_Tender_Document_WTP45_Vol-I.pdf",
+          "page_or_sheet": "6",
+          "clause_or_cell": "2.5.3",
+          "block_id": "NIT_Tender_Document_WTP45_Vol-I.pdf::p6::text",
+          "quote": "The EMD shall be forfeited if: (a) the bidder withdraws or modifies the bid during the period of bid validity; (b) the successful bidder fails to sign the agreement or furnish performance security within the stipulated period; (c) the bidder is found to have submitted false information.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "COND-21",
+      "category": "eligibility",
+      "severity": "CRITICAL",
+      "title": "Pump Duty Point Evaluation Requirement",
+      "detail": "Pumps whose duty point lies outside the range of 80% to 110% of the best efficiency point flow shall be considered non-responsive.",
+      "amount_inr": null,
+      "deadline_iso": null,
+      "status": "stated",
+      "was": null,
+      "evidence": [
+        {
+          "file": "NIT_Tender_Document_WTP45_Vol-I.pdf",
+          "page_or_sheet": "6",
+          "clause_or_cell": "2.6.3",
+          "block_id": "NIT_Tender_Document_WTP45_Vol-I.pdf::p6::text",
+          "quote": "Pumps whose duty point lies outside the range of 80% to 110% of the best efficiency point flow shall be considered non-responsive.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "COND-22",
+      "category": "payment_contract",
+      "severity": "CRITICAL",
+      "title": "Performance Security and Agreement Signing Deadline",
+      "detail": "Within 15 days of the LoA, the successful bidder shall furnish the performance security and sign the contract agreement. Failure to comply constitutes grounds for annulment and EMD forfeiture.",
+      "amount_inr": null,
+      "deadline_iso": null,
+      "status": "stated",
+      "was": null,
+      "evidence": [
+        {
+          "file": "NIT_Tender_Document_WTP45_Vol-I.pdf",
+          "page_or_sheet": "6",
+          "clause_or_cell": "2.7.1",
+          "block_id": "NIT_Tender_Document_WTP45_Vol-I.pdf::p6::text",
+          "quote": "Within 15 days of the LoA, the successful bidder shall furnish the performance security and sign the contract agreement.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "COND-23",
+      "category": "submission_docs",
+      "severity": "CRITICAL",
+      "title": "Integrity Pact Submission",
+      "detail": "Bidders shall sign the Integrity Pact in the prescribed format along with the technical bid, where applicable.",
+      "amount_inr": null,
+      "deadline_iso": null,
+      "status": "stated",
+      "was": null,
+      "evidence": [
+        {
+          "file": "NIT_Tender_Document_WTP45_Vol-I.pdf",
+          "page_or_sheet": "6",
+          "clause_or_cell": "2.8.2",
+          "block_id": "NIT_Tender_Document_WTP45_Vol-I.pdf::p6::text",
+          "quote": "Bidders shall sign the Integrity Pact in the prescribed format along with the technical bid, where applicable.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "COND-24",
+      "category": "eligibility",
+      "severity": "CRITICAL",
+      "title": "Financial Turnover Requirement",
+      "detail": "Average annual financial turnover of the bidder during the last three financial years (2023-24, 2024-25, 2025-26) shall be at least Rs. 5.50 Crore, duly certified by a Chartered Accountant.",
+      "amount_inr": 55000000.0,
+      "deadline_iso": null,
+      "status": "stated",
+      "was": null,
+      "evidence": [
+        {
+          "file": "NIT_Tender_Document_WTP45_Vol-I.pdf",
+          "page_or_sheet": "7",
+          "clause_or_cell": "3.1(a)",
+          "block_id": "NIT_Tender_Document_WTP45_Vol-I.pdf::p7::text",
+          "quote": "Average annual financial turnover of the bidder during the last three financial years (2023-24, 2024-25, 2025-26) shall be at least Rs. 5.50 Crore, duly certified by a Chartered Accountant.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "COND-25",
+      "category": "eligibility",
+      "severity": "CRITICAL",
+      "title": "Positive Net Worth Requirement",
+      "detail": "The bidder shall have positive net worth in the last audited financial year.",
+      "amount_inr": null,
+      "deadline_iso": null,
+      "status": "stated",
+      "was": null,
+      "evidence": [
+        {
+          "file": "NIT_Tender_Document_WTP45_Vol-I.pdf",
+          "page_or_sheet": "7",
+          "clause_or_cell": "3.1(b)",
+          "block_id": "NIT_Tender_Document_WTP45_Vol-I.pdf::p7::text",
+          "quote": "The bidder shall have positive net worth in the last audited financial year.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "COND-26",
+      "category": "eligibility",
+      "severity": "CRITICAL",
+      "title": "Bid Capacity Formula Requirement",
+      "detail": "Capacity: 0 - 315 LPH (adjustable) (Amended via Corrigendum_01_dt_01.12.2026.pdf)",
+      "amount_inr": null,
+      "deadline_iso": null,
+      "status": "amended",
+      "was": "Capacity: 0 - 250 LPH (adjustable)",
+      "evidence": [
+        {
+          "file": "NIT_Tender_Document_WTP45_Vol-I.pdf",
+          "page_or_sheet": "7",
+          "clause_or_cell": "3.1(c)",
+          "block_id": "NIT_Tender_Document_WTP45_Vol-I.pdf::p7::text",
+          "quote": "Bid capacity, computed as (A x N x 2 - B), shall be more than the estimated cost of the work, where A is the maximum value of works executed in any one year during the last five years, N is the completion period in years and B is the value of existing commitments.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "COND-27",
+      "category": "eligibility",
+      "severity": "CRITICAL",
+      "title": "Similar Works Technical Capacity",
+      "detail": "Capacity: 0 - 315 LPH (adjustable) (Amended via Corrigendum_01_dt_01.12.2026.pdf)",
+      "amount_inr": null,
+      "deadline_iso": null,
+      "status": "amended",
+      "was": "Capacity: 0 - 250 LPH (adjustable)",
+      "evidence": [
+        {
+          "file": "NIT_Tender_Document_WTP45_Vol-I.pdf",
+          "page_or_sheet": "7",
+          "clause_or_cell": "3.2",
+          "block_id": "NIT_Tender_Document_WTP45_Vol-I.pdf::p7::text",
+          "quote": "The bidder shall have satisfactorily completed, during the last 7 years ending on the last day of the month previous to the month of bid submission, similar works as under: (a) Three similar works each of value not less than 40% of the estimated cost; or (b) Two similar works each of value not less than 50% of the estimated cost; or (c) One similar work of value not less than 80% of the estimated cost.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "COND-28",
+      "category": "eligibility",
+      "severity": "CRITICAL",
+      "title": "Definition of Similar Work",
+      "detail": "Supply, installation, testing and commissioning of pumping machinery for water supply schemes, including at least one pump set of 150 kW or above rating, for a Government / Semi-Government / Public Sector undertaking.",
+      "amount_inr": null,
+      "deadline_iso": null,
+      "status": "stated",
+      "was": null,
+      "evidence": [
+        {
+          "file": "NIT_Tender_Document_WTP45_Vol-I.pdf",
+          "page_or_sheet": "7",
+          "clause_or_cell": "3.3",
+          "block_id": "NIT_Tender_Document_WTP45_Vol-I.pdf::p7::text",
+          "quote": "Supply, installation, testing and commissioning of pumping machinery for water supply schemes, including at least one pump set of 150 kW or above rating, for a Government / Semi-Government / Public Sector undertaking.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "COND-29",
+      "category": "submission_docs",
+      "severity": "CRITICAL",
+      "title": "Manufacturer's Authorisation Form (MAF)",
+      "detail": "If the bidder is not the manufacturer of the pumps, submit MAF from the OEM of vertical turbine pumps and horizontal split casing pumps, specific to this tender, along with the OEM's undertaking for supply of spares for 10 years.",
+      "amount_inr": null,
+      "deadline_iso": null,
+      "status": "stated",
+      "was": null,
+      "evidence": [
+        {
+          "file": "NIT_Tender_Document_WTP45_Vol-I.pdf",
+          "page_or_sheet": "7",
+          "clause_or_cell": "3.4",
+          "block_id": "NIT_Tender_Document_WTP45_Vol-I.pdf::p7::text",
+          "quote": "If the bidder is not the manufacturer of the pumps, the bidder shall submit Manufacturer's Authorisation Form (MAF) from the OEM of vertical turbine pumps and horizontal split casing pumps, specific to this tender, along with the OEM's undertaking for supply of spares for 10 years.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "COND-30",
+      "category": "eligibility",
+      "severity": "CRITICAL",
+      "title": "Electrical Contractor Licence",
+      "detail": "The bidder or its associate for electrical works shall possess a valid electrical contractor licence issued by the competent State authority, permitting HT installations up to 33 kV.",
+      "amount_inr": null,
+      "deadline_iso": null,
+      "status": "stated",
+      "was": null,
+      "evidence": [
+        {
+          "file": "NIT_Tender_Document_WTP45_Vol-I.pdf",
+          "page_or_sheet": "7",
+          "clause_or_cell": "3.6",
+          "block_id": "NIT_Tender_Document_WTP45_Vol-I.pdf::p7::text",
+          "quote": "The bidder or its associate for electrical works shall possess a valid electrical contractor licence issued by the competent State authority, permitting HT installations up to 33 kV.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "COND-31",
+      "category": "eligibility",
+      "severity": "CRITICAL",
+      "title": "Joint Ventures / Consortiums Prohibition",
+      "detail": "Joint ventures / consortiums are not permitted.",
+      "amount_inr": null,
+      "deadline_iso": null,
+      "status": "stated",
+      "was": null,
+      "evidence": [
+        {
+          "file": "NIT_Tender_Document_WTP45_Vol-I.pdf",
+          "page_or_sheet": "7",
+          "clause_or_cell": "3.7",
+          "block_id": "NIT_Tender_Document_WTP45_Vol-I.pdf::p7::text",
+          "quote": "Joint ventures / consortiums are not permitted.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "COND-32",
+      "category": "eligibility",
+      "severity": "CRITICAL",
+      "title": "Exclusion of Blacklisted Bidders",
+      "detail": "Bidders who have been blacklisted or debarred by any Government department or PSU in the last three years shall not be eligible.",
+      "amount_inr": null,
+      "deadline_iso": null,
+      "status": "stated",
+      "was": null,
+      "evidence": [
+        {
+          "file": "NIT_Tender_Document_WTP45_Vol-I.pdf",
+          "page_or_sheet": "7",
+          "clause_or_cell": "3.8",
+          "block_id": "NIT_Tender_Document_WTP45_Vol-I.pdf::p7::text",
+          "quote": "Bidders who have been blacklisted or debarred by any Government department or PSU in the last three years shall not be eligible.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "COND-33",
+      "category": "eligibility",
+      "severity": "CRITICAL",
+      "title": "Proven Design Requirement for Pumps",
+      "detail": "The pump models offered shall be of a proven design, in operation for not less than 2 years in at least 2 installations in India, with performance certificates from end users.",
+      "amount_inr": null,
+      "deadline_iso": null,
+      "status": "stated",
+      "was": null,
+      "evidence": [
+        {
+          "file": "NIT_Tender_Document_WTP45_Vol-I.pdf",
+          "page_or_sheet": "7",
+          "clause_or_cell": "3.9",
+          "block_id": "NIT_Tender_Document_WTP45_Vol-I.pdf::p7::text",
+          "quote": "The vertical turbine and horizontal split casing pump models offered shall be of a proven design. The same model series, of equal or larger size, shall have been in satisfactory operation for not less than 2 years in at least 2 installations in India as on the last date of bid submission. Performance certificates from the end users shall be enclosed.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "COND-34",
+      "category": "eligibility",
+      "severity": "CRITICAL",
+      "title": "Make in India Procurement Mandate",
+      "detail": "Only Class-I and Class-II local suppliers are eligible. Purchase preference for Class-I (50% or more local content). Certificate of local content required from statutory/cost auditor.",
+      "amount_inr": 100000000.0,
+      "deadline_iso": null,
+      "status": "stated",
+      "was": null,
+      "evidence": [
+        {
+          "file": "NIT_Tender_Document_WTP45_Vol-I.pdf",
+          "page_or_sheet": "7",
+          "clause_or_cell": "3.10",
+          "block_id": "NIT_Tender_Document_WTP45_Vol-I.pdf::p7::text",
+          "quote": "Only Class-I local suppliers and Class-II local suppliers, as defined in the Public Procurement (Preference to Make in India) Order of the Government, are eligible to bid. Purchase preference shall be given to Class-I local suppliers (local content of 50% or more). The bidder shall furnish a certificate of local content from the statutory auditor / cost auditor (for bids above Rs. 10 Crore).",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "COND-35",
+      "category": "eligibility",
+      "severity": "CRITICAL",
+      "title": "Land Border Restriction (GSR)",
+      "detail": "Bidders from a country which shares a land border with India shall be eligible only if registered with the Competent Authority specified by the Government of India.",
+      "amount_inr": null,
+      "deadline_iso": null,
+      "status": "stated",
+      "was": null,
+      "evidence": [
+        {
+          "file": "NIT_Tender_Document_WTP45_Vol-I.pdf",
+          "page_or_sheet": "7",
+          "clause_or_cell": "3.11",
+          "block_id": "NIT_Tender_Document_WTP45_Vol-I.pdf::p7::text",
+          "quote": "Any bidder from a country which shares a land border with India shall be eligible to bid only if the bidder is registered with the Competent Authority specified by the Government of India, in accordance with the applicable orders under the General Financial Rules.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "COND-36",
+      "category": "site_delivery",
+      "severity": "IMPORTANT",
+      "title": "Time for Completion",
+      "detail": "The work shall be completed within the period stated in the NIT, reckoned from the 15th day after the issue of LoA or the date of handing over of site, whichever is later.",
+      "amount_inr": null,
+      "deadline_iso": null,
+      "status": "stated",
+      "was": null,
+      "evidence": [
+        {
+          "file": "NIT_Tender_Document_WTP45_Vol-I.pdf",
+          "page_or_sheet": "8",
+          "clause_or_cell": "4.5.1",
+          "block_id": "NIT_Tender_Document_WTP45_Vol-I.pdf::p8::text",
+          "quote": "The work shall be completed within the period stated in the NIT, reckoned from the 15th day after the issue of LoA or the date of handing over of site, whichever is later.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "COND-37",
+      "category": "penalty_ld",
+      "severity": "IMPORTANT",
+      "title": "Liquidated Damages for Delay",
+      "detail": "Liquidated damages at the rate of 0.5% of the contract value per week of delay, subject to a maximum of 10% of the contract value, shall be levied.",
+      "amount_inr": null,
+      "deadline_iso": null,
+      "status": "stated",
+      "was": null,
+      "evidence": [
+        {
+          "file": "NIT_Tender_Document_WTP45_Vol-I.pdf",
+          "page_or_sheet": "9",
+          "clause_or_cell": "4.6.1",
+          "block_id": "NIT_Tender_Document_WTP45_Vol-I.pdf::p9::text",
+          "quote": "If the Contractor fails to complete the works within the stipulated time, liquidated damages at the rate of 0.5% of the contract value per week of delay, subject to a maximum of 10% of the contract value, shall be levied.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "COND-38",
+      "category": "payment_contract",
+      "severity": "ROUTINE",
+      "title": "Statutory Deductions from Running Bills",
+      "detail": "Running account bills submitted monthly shall be paid within 30 days of certification. Statutory deductions including TDS under Income Tax Act, GST TDS and labour cess at 1% shall be made from each bill.",
+      "amount_inr": null,
+      "deadline_iso": null,
+      "status": "stated",
+      "was": null,
+      "evidence": [
+        {
+          "file": "NIT_Tender_Document_WTP45_Vol-I.pdf",
+          "page_or_sheet": "9",
+          "clause_or_cell": "4.8.2",
+          "block_id": "NIT_Tender_Document_WTP45_Vol-I.pdf::p9::text",
+          "quote": "Statutory deductions including TDS under Income Tax Act, GST TDS and labour cess at 1% shall be made from each bill.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "COND-39",
+      "category": "payment_contract",
+      "severity": "IMPORTANT",
+      "title": "Defect Liability Period",
+      "detail": "The defect liability period shall be 24 months from successful commissioning. Defects must be rectified within 7 days of notification.",
+      "amount_inr": null,
+      "deadline_iso": null,
+      "status": "stated",
+      "was": null,
+      "evidence": [
+        {
+          "file": "NIT_Tender_Document_WTP45_Vol-I.pdf",
+          "page_or_sheet": "9",
+          "clause_or_cell": "4.10.1",
+          "block_id": "NIT_Tender_Document_WTP45_Vol-I.pdf::p9::text",
+          "quote": "The defect liability period shall be 24 (Twenty Four) months from the date of successful commissioning. The Contractor shall rectify, at his own cost, all defects arising from faulty design, materials or workmanship within 7 days of notification.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "COND-40",
+      "category": "payment_contract",
+      "severity": "IMPORTANT",
+      "title": "Milestone Payment Terms",
+      "detail": "Payments are structured across specific milestones: Nil on approval, 60% of supply on delivery, 20% supply + 60% erection on erection, 15% supply + 30% erection on testing/commissioning/72hr trial, and 5% supply + 10% erection on manuals/spares/3 months O&M.",
+      "amount_inr": null,
+      "deadline_iso": null,
+      "status": "stated",
+      "was": null,
+      "evidence": [
+        {
+          "file": "NIT_Tender_Document_WTP45_Vol-I.pdf",
+          "page_or_sheet": "10",
+          "clause_or_cell": "5.1",
+          "block_id": "NIT_Tender_Document_WTP45_Vol-I.pdf::p10::table1",
+          "quote": "On approval of drawings, data sheets and QAP: Nil; On delivery of equipment at site after inspection, in good condition, against proof of dispatch and insurance: 60% of supply; On completion of erection: 20% of supply + 60% of erection; On successful testing, commissioning and 72-hour trial run: 15% of supply + 30% of erection; On handing over of as-built drawings, O&M manuals, spares and completion of 3 months of O&M: 5% of supply + 10% of erection",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "COND-41",
+      "category": "penalty_ld",
+      "severity": "IMPORTANT",
+      "title": "O&M Breakdown Penalty",
+      "detail": "If any pump set remains unavailable for operation for more than 48 hours due to breakdown attributable to the Contractor, a penalty of Rs. 25,000/- per pump set per day of unavailability beyond 48 hours shall be recovered.",
+      "amount_inr": 25000.0,
+      "deadline_iso": null,
+      "status": "stated",
+      "was": null,
+      "evidence": [
+        {
+          "file": "NIT_Tender_Document_WTP45_Vol-I.pdf",
+          "page_or_sheet": "10",
+          "clause_or_cell": "5.4.4",
+          "block_id": "NIT_Tender_Document_WTP45_Vol-I.pdf::p10::text",
+          "quote": "If any pump set remains unavailable for operation for more than 48 hours due to breakdown attributable to the Contractor, a penalty of Rs. 25,000/- per pump set per day of unavailability beyond 48 hours shall be recovered from the O&M payments.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "COND-42",
+      "category": "submission_docs",
+      "severity": "CRITICAL",
+      "title": "Mandatory Site Visit Certificate",
+      "detail": "Inspection of work sites is mandatory. The bidder shall obtain a site visit certificate signed by the Assistant Engineer and upload a scanned copy with the technical bid. Bids not accompanied by this certificate shall be treated as non-responsive.",
+      "amount_inr": null,
+      "deadline_iso": null,
+      "status": "stated",
+      "was": null,
+      "evidence": [
+        {
+          "file": "NIT_Tender_Document_WTP45_Vol-I.pdf",
+          "page_or_sheet": "11",
+          "clause_or_cell": "5.8",
+          "block_id": "NIT_Tender_Document_WTP45_Vol-I.pdf::p11::text",
+          "quote": "inspection of the sites of work at the Ravidhara intake and WTP Kesarwadi by the bidder's authorised representative is mandatory for this tender. The bidder shall obtain a site visit certificate signed by the Assistant Engineer (Mechanical)... Bids not accompanied by the site visit certificate shall be treated as non-responsive.",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "COND-43",
+      "category": "site_delivery",
+      "severity": "IMPORTANT",
+      "title": "After-Sales Service Facility",
+      "detail": "The Contractor or OEM shall have a service centre within 150 km of Devgarh, or furnish an undertaking to establish one within 3 months of LoA.",
+      "amount_inr": null,
+      "deadline_iso": null,
+      "status": "stated",
+      "was": null,
+      "evidence": [
+        {
+          "file": "NIT_Tender_Document_WTP45_Vol-I.pdf",
+          "page_or_sheet": "11",
+          "clause_or_cell": "5.9",
+          "block_id": "NIT_Tender_Document_WTP45_Vol-I.pdf::p11::text",
+          "quote": "The Contractor or the OEM of the main pumps shall have a service centre, with trained service engineers and stock of fast-moving spares, within 150 km of Devgarh. If no such facility exists at the time of bidding, the bidder shall furnish an undertaking to establish one within 3 months of the LoA",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "COND-44",
+      "category": "site_delivery",
+      "severity": "IMPORTANT",
+      "title": "Third-Party Inspection (TPI) and Testing Charges",
+      "detail": "The charges of the TPI agency for shop inspection and testing, including travel, shall be borne by the Contractor and are deemed to be included in the quoted rates. A minimum of 15 days' notice shall be given for each inspection. Re-inspection due to failure shall be at the Contractor's cost.",
+      "amount_inr": null,
+      "deadline_iso": null,
+      "status": "stated",
+      "was": null,
+      "evidence": [
+        {
+          "file": "NIT_Tender_Document_WTP45_Vol-I.pdf",
+          "page_or_sheet": "15",
+          "clause_or_cell": "Section VI, Page 15 Note",
+          "block_id": "NIT_Tender_Document_WTP45_Vol-I.pdf::p15::text",
+          "quote": "Note: TPI denotes the third party inspection agency appointed by the Employer. The charges of the TPI agency for shop inspection and testing, including travel, shall be borne by the Contractor and are deemed to be included in the quoted rates. A minimum of 15 days' notice shall be given for each inspection. Re-inspection due to failure shall be at the Contractor's cost.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "COND-45",
+      "category": "submission_docs",
+      "severity": "IMPORTANT",
+      "title": "Documentation Submission Requirements",
+      "detail": "The Contractor shall submit performance curves, cross-sectional drawing with part list and MOC, general arrangement drawing, foundation drawing with loads, motor data sheet, and test certificates for each pump type. Six sets of O&M manuals in hard copy and one in editable soft copy shall be submitted before commissioning. As-built drawings shall be submitted within 30 days of commissioning.",
+      "amount_inr": null,
+      "deadline_iso": null,
+      "status": "stated",
+      "was": null,
+      "evidence": [
+        {
+          "file": "NIT_Tender_Document_WTP45_Vol-I.pdf",
+          "page_or_sheet": "15",
+          "clause_or_cell": "6.12 Documentation",
+          "block_id": "NIT_Tender_Document_WTP45_Vol-I.pdf::p15::text",
+          "quote": "6.12.1 The Contractor shall submit, for each pump type: performance curves, cross-sectional drawing with part list and MOC, general arrangement drawing, foundation drawing with loads, motor data sheet and test certificates. 6.12.2 Six sets of O&M manuals in hard copy and one in editable soft copy shall be submitted before commissioning. 6.12.3 As-built drawings shall be submitted within 30 days of commissioning.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "COND-46",
+      "category": "other",
+      "severity": "IMPORTANT",
+      "title": "Mandatory Spares Supply",
+      "detail": "The Contractor shall supply mandatory spares for two years of normal operation for each pump type, including one complete rotating assembly for each type of VT and HSC pump, impellers, wearing rings, sleeves, bearings, gland packing / mechanical seals and coupling elements. The list of spares with unit prices shall be submitted with the technical bid (unpriced) and price bid (priced).",
+      "amount_inr": null,
+      "deadline_iso": null,
+      "status": "stated",
+      "was": null,
+      "evidence": [
+        {
+          "file": "NIT_Tender_Document_WTP45_Vol-I.pdf",
+          "page_or_sheet": "15",
+          "clause_or_cell": "6.13 Spares",
+          "block_id": "NIT_Tender_Document_WTP45_Vol-I.pdf::p15::text",
+          "quote": "The Contractor shall supply mandatory spares for two years of normal operation for each pump type, including one complete rotating assembly for each type of VT and HSC pump, impellers, wearing rings, sleeves, bearings, gland packing / mechanical seals and coupling elements. The list of spares with unit prices shall be submitted with the technical bid (unpriced) and price bid (priced).",
+          "verified": true
+        }
+      ]
+    }
+  ],
+  "issues": [
+    {
+      "severity": "HIGH",
+      "type": "QUARANTINED_SHEET",
+      "message": "Sheet 'Rev0_draft' in BOQ_Schedule-B.xlsx was excluded (Sheet state is 'hidden' (hidden)).",
+      "source_file": "BOQ_Schedule-B.xlsx",
+      "related_id": null
+    },
+    {
+      "severity": "MEDIUM",
+      "type": "MISSING_REFERENCE",
+      "message": "'Annexure-C' is referenced in NIT_Tender_Document_WTP45_Vol-I.pdf but no matching Annexure content was found.",
+      "source_file": "NIT_Tender_Document_WTP45_Vol-I.pdf",
+      "related_id": null
+    },
+    {
+      "severity": "MEDIUM",
+      "type": "MISSING_REFERENCE",
+      "message": "'Annexure-D' is referenced in NIT_Tender_Document_WTP45_Vol-I.pdf but no matching Annexure content was found.",
+      "source_file": "NIT_Tender_Document_WTP45_Vol-I.pdf",
+      "related_id": null
+    },
+    {
+      "severity": "HIGH",
+      "type": "MISSING_DATA_SHEET",
+      "message": "Pump 'DS-07 (Diesel engine driven fire pump)' was found in the tender/BOQ, but its hydraulic duty data sheet is missing or not stated.",
+      "source_file": null,
+      "related_id": "DS-07"
+    }
+  ],
+  "other_equipment": [
+    {
+      "name": "DN 300 PN 16 double eccentric butterfly valve with electrical actuator",
+      "qty": "4",
+      "reason": "Non-pump equipment (valve)",
+      "source_file": "BOQ_Schedule-B.xlsx",
+      "page_or_sheet": "Schedule-B"
+    },
+    {
+      "name": "DN 300 PN 16 dual plate check valve",
+      "qty": "4",
+      "reason": "Non-pump equipment (valve)",
+      "source_file": "BOQ_Schedule-B.xlsx",
+      "page_or_sheet": "Schedule-B"
+    },
+    {
+      "name": "DN 700 MS common header and DN 300 branch pipes inside pump house (8 mm thk)",
+      "qty": "14.5 MT",
+      "reason": "Non-pump equipment (piping/fabrication)",
+      "source_file": "BOQ_Schedule-B.xlsx",
+      "page_or_sheet": "Schedule-B"
+    },
+    {
+      "name": "EOT crane 10 T SWL, 12 m span, IS 3177 Class II",
+      "qty": "1 Set",
+      "reason": "Non-pump equipment (crane)",
+      "source_file": "BOQ_Schedule-B.xlsx",
+      "page_or_sheet": "Schedule-B"
+    },
+    {
+      "name": "Twin lobe air blower 1800 Nm3/hr at 0.45 kg/cm2 with 37 kW motor and acoustic hood",
+      "qty": "2",
+      "reason": "Non-pump equipment (air blower)",
+      "source_file": "BOQ_Schedule-B.xlsx",
+      "page_or_sheet": "Schedule-B"
+    },
+    {
+      "name": "HOT crane 7.5 T SWL, 9 m span, IS 3938",
+      "qty": "1 Set",
+      "reason": "Non-pump equipment (crane)",
+      "source_file": "BOQ_Schedule-B.xlsx",
+      "page_or_sheet": "Schedule-B"
+    },
+    {
+      "name": "Valves for clear water and backwash pumps (DN 350 / DN 400 BFV and NRV)",
+      "qty": "1 Set",
+      "reason": "Non-pump equipment (valves)",
+      "source_file": "BOQ_Schedule-B.xlsx",
+      "page_or_sheet": "Schedule-B"
+    },
+    {
+      "name": "HDPE PAC solution tank 10 m3 with level indicator",
+      "qty": "2",
+      "reason": "Non-pump equipment (dosing tank)",
+      "source_file": "BOQ_Schedule-B.xlsx",
+      "page_or_sheet": "Schedule-B"
+    },
+    {
+      "name": "Agitator for PAC tank, SS 316 wetted parts, 0.75 kW, 415 V",
+      "qty": "2",
+      "reason": "Non-pump equipment (agitator)",
+      "source_file": "BOQ_Schedule-B.xlsx",
+      "page_or_sheet": "Schedule-B"
+    },
+    {
+      "name": "Level control system (float switches / level transmitter) for wash water sump",
+      "qty": "1 Set",
+      "reason": "Non-pump equipment (instrumentation)",
+      "source_file": "BOQ_Schedule-B.xlsx",
+      "page_or_sheet": "Schedule-B"
+    },
+    {
+      "name": "Fire hydrant pipework (MS 'C' class, 150 / 100 NB) with hydrant valves, hose boxes, etc.",
+      "qty": "640 Rmt",
+      "reason": "Non-pump equipment (piping)",
+      "source_file": "BOQ_Schedule-B.xlsx",
+      "page_or_sheet": "Schedule-B"
+    },
+    {
+      "name": "1600 kVA, 11/3.3 kV ONAN power transformer",
+      "qty": "1",
+      "reason": "Non-pump equipment (electrical)",
+      "source_file": "BOQ_Schedule-B.xlsx",
+      "page_or_sheet": "Schedule-B"
+    },
+    {
+      "name": "630 kVA, 11/0.433 kV ONAN auxiliary transformer",
+      "qty": "1",
+      "reason": "Non-pump equipment (electrical)",
+      "source_file": "BOQ_Schedule-B.xlsx",
+      "page_or_sheet": "Schedule-B"
+    },
+    {
+      "name": "3.3 kV VCB switchboard for raw water and clear water pump motors",
+      "qty": "2 Sets",
+      "reason": "Non-pump equipment (electrical switchboard)",
+      "source_file": "BOQ_Schedule-B.xlsx",
+      "page_or_sheet": "Schedule-B"
+    },
+    {
+      "name": "LT MCC / PCC with soft starters and star-delta starters",
+      "qty": "3 Sets",
+      "reason": "Non-pump equipment (electrical panel)",
+      "source_file": "BOQ_Schedule-B.xlsx",
+      "page_or_sheet": "Schedule-B"
+    },
+    {
+      "name": "HT XLPE cable 3C x 185 sq mm, 3.3(E) kV grade",
+      "qty": "1250 Rmt",
+      "reason": "Non-pump equipment (cables)",
+      "source_file": "BOQ_Schedule-B.xlsx",
+      "page_or_sheet": "Schedule-B"
+    },
+    {
+      "name": "Earthing, lighting and lightning protection - complete",
+      "qty": "1 LS",
+      "reason": "Non-pump equipment (electrical works)",
+      "source_file": "BOQ_Schedule-B.xlsx",
+      "page_or_sheet": "Schedule-B"
+    }
+  ],
+  "existing_equipment": [
+    {
+      "name": "Existing pump sets",
+      "qty": "3",
+      "reason": "Existing site pumps to be dismantled (Annexure-F reference only)",
+      "source_file": "BOQ_Schedule-B.xlsx",
+      "page_or_sheet": "Schedule-B"
+    }
+  ],
+  "amendments": [
+    {
+      "target": "DS-02",
+      "field": "rated_head_and_operating_head_range",
+      "old_value": "Rated head: 68 m; Operating head range: 64 m to 72 m",
+      "new_value": "Rated head: 72 m; Operating head range: 68 m to 76 m",
+      "source_file": "Corrigendum_01_dt_01.12.2026.pdf",
+      "issue_date": "01-12-2026",
+      "quote": "Rated head: 68 m; Operating head range: 64 m to 72 m"
+    },
+    {
+      "target": "DS-04",
+      "field": "capacity",
+      "old_value": "Capacity: 0 - 250 LPH (adjustable)",
+      "new_value": "Capacity: 0 - 315 LPH (adjustable)",
+      "source_file": "Corrigendum_01_dt_01.12.2026.pdf",
+      "issue_date": "01-12-2026",
+      "quote": "Capacity: 0 - 250 LPH (adjustable)"
+    },
+    {
+      "target": "deadline",
+      "field": "bid_submission_deadline",
+      "old_value": "Last date of bid submission: 15-12-2026, 15:00 hrs; Technical bid opening: 17-12-2026, 15:30 hrs",
+      "new_value": "Last date of bid submission: 29-12-2026, 15:00 hrs; Technical bid opening: 31-12-2026, 15:30 hrs",
+      "source_file": "Corrigendum_01_dt_01.12.2026.pdf",
+      "issue_date": "01-12-2026",
+      "quote": "Last date of bid submission: 15-12-2026, 15:00 hrs; Technical bid opening: 17-12-2026, 15:30 hrs"
+    },
+    {
+      "target": "general",
+      "field": "boq_item_descriptions",
+      "old_value": null,
+      "new_value": "BOQ item descriptions shall be read in conjunction with this corrigendum. BOQ file is not being re-issued.",
+      "source_file": "Corrigendum_01_dt_01.12.2026.pdf",
+      "issue_date": "01-12-2026",
+      "quote": "BOQ item descriptions shall be read in conjunction with this corrigendum. BOQ file is not being re-issued."
+    }
+  ],
+  "precedence_order": [
+    "in GCC Clause 4.3 shall apply",
+    "Row 4: 3. Quantities are subject to variation of +/- 25% as per GCC Clause 4.7",
+    "Row 5: 4. Rates shall be inclusive of packing, forwarding, freight, transit insurance, unloading and storage at site",
+    "Row 6: 5. GST shall be quoted separately in the price bid summary",
+    "Row 7: 6. Unit 'LS' denotes lump sum. 'Rmt' denotes running metre. 'MT' denotes metric tonne",
+    "Row 8: 7. If the total quoted amount of the L-1 bidder is more than 15% below the estimated cost put to tender, the bidder shall furnish an Additional Performance Security equal to the difference between the e"
+  ],
+  "coverage_map": {
+    "Annex F existing pumps.pdf::Page 1": "vision_transcribed",
+    "Annex-A site data.pdf::Page 1": "vision_transcribed",
+    "Annex-A site data.pdf::Page 2": "vision_transcribed",
+    "AnnexB_RWQ_report.xlsx::Monthly Results": "digital_extracted",
+    "AnnexB_RWQ_report.xlsx::IS 10500 Limits": "digital_extracted",
+    "BOQ_Schedule-B.xlsx::Abstract": "digital_extracted",
+    "BOQ_Schedule-B.xlsx::Schedule-B": "digital_extracted",
+    "BOQ_Schedule-B.xlsx::Notes": "digital_extracted",
+    "Corrigendum_01_dt_01.12.2026.pdf::Page 1": "digital_extracted",
+    "DMC-WTP-HYD-03.png::Image 1": "vision_transcribed",
+    "HYD-05 clear water.jpg::Image 1": "vision_transcribed",
+    "NIT_Tender_Document_WTP45_Vol-I.pdf::Page 1": "digital_extracted",
+    "NIT_Tender_Document_WTP45_Vol-I.pdf::Page 2": "digital_extracted",
+    "NIT_Tender_Document_WTP45_Vol-I.pdf::Page 3": "digital_extracted",
+    "NIT_Tender_Document_WTP45_Vol-I.pdf::Page 4": "digital_extracted",
+    "NIT_Tender_Document_WTP45_Vol-I.pdf::Page 5": "digital_extracted",
+    "NIT_Tender_Document_WTP45_Vol-I.pdf::Page 6": "digital_extracted",
+    "NIT_Tender_Document_WTP45_Vol-I.pdf::Page 7": "digital_extracted",
+    "NIT_Tender_Document_WTP45_Vol-I.pdf::Page 8": "digital_extracted",
+    "NIT_Tender_Document_WTP45_Vol-I.pdf::Page 9": "digital_extracted",
+    "NIT_Tender_Document_WTP45_Vol-I.pdf::Page 10": "digital_extracted",
+    "NIT_Tender_Document_WTP45_Vol-I.pdf::Page 11": "digital_extracted",
+    "NIT_Tender_Document_WTP45_Vol-I.pdf::Page 12": "digital_extracted",
+    "NIT_Tender_Document_WTP45_Vol-I.pdf::Page 13": "digital_extracted",
+    "NIT_Tender_Document_WTP45_Vol-I.pdf::Page 14": "digital_extracted",
+    "NIT_Tender_Document_WTP45_Vol-I.pdf::Page 15": "digital_extracted",
+    "NIT_Tender_Document_WTP45_Vol-I.pdf::Page 16": "digital_extracted",
+    "NIT_Tender_Document_WTP45_Vol-I.pdf::Page 17": "digital_extracted",
+    "NIT_Tender_Document_WTP45_Vol-I.pdf::Page 18": "digital_extracted",
+    "NIT_Tender_Document_WTP45_Vol-I.pdf::Page 19": "digital_extracted",
+    "NIT_Tender_Document_WTP45_Vol-I.pdf::Page 20": "digital_extracted",
+    "NIT_Tender_Document_WTP45_Vol-I.pdf::Page 21": "digital_extracted",
+    "NIT_Tender_Document_WTP45_Vol-I.pdf::Page 22": "vision_transcribed",
+    "NIT_Tender_Document_WTP45_Vol-I.pdf::Page 23": "digital_extracted",
+    "NIT_Tender_Document_WTP45_Vol-I.pdf::Page 24": "digital_extracted",
+    "NIT_Tender_Document_WTP45_Vol-I.pdf::Page 25": "digital_extracted",
+    "NIT_Tender_Document_WTP45_Vol-I.pdf::Page 26": "digital_extracted"
+  }
+}
