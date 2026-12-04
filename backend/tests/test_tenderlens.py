@@ -1,16 +1,21 @@
 """Deterministic unit tests for TenderLens validation, SI conversion, and Excel quarantine."""
 
+import io
 import sys
 import tempfile
 import unittest
+import zipfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import openpyxl
-from core.schema import EvidenceRef, FileRecord, PageBlock, PageStore, PumpParameter, PumpQuantity, PumpSpec, TenderCondition
+from fastapi.testclient import TestClient
+from core.schema import AmendmentRecord, EvidenceRef, FileRecord, PageBlock, PageStore, PumpParameter, PumpQuantity, PumpSpec, TenderCondition
 from ingest.excel_reader import read_excel
-from pipeline.validate import _to_si, validate_tender
+from main import app
+from pipeline.amendments import _keys_match, apply_amendments
+from pipeline.validate import _to_si, deduplicate_pump_parameters, deduplicate_special_requirements, validate_tender
 
 
 class TestTenderLensValidation(unittest.TestCase):
@@ -109,6 +114,116 @@ class TestTenderLensValidation(unittest.TestCase):
             self.assertEqual(len(blocks), 1)
             self.assertEqual(len(quarantined), 1)
             self.assertEqual(quarantined[0]["sheet"], "Old_Draft_Sheet")
+            self.assertEqual(quarantined[0]["reason"], "Sheet state is 'hidden'")
+
+    def test_duplicate_params_null_values_was_cleanup_and_special_reqs(self) -> None:
+        store = PageStore(
+            tender_id="test_bugs",
+            blocks=[PageBlock(block_id="b1", file="ds.pdf", page_or_sheet="Page 1", source_type="digital_text", text="Cast Iron IS 210 FG 260")],
+        )
+        pump = PumpSpec(
+            pump_id="DS-01",
+            name="Sewage Pump",
+            parameters=[
+                PumpParameter(key="Rated Flow", category="hydraulic", value=250, unit_original="m3/h", status="stated"),
+                PumpParameter(key="rated_flow", category="hydraulic", value=260, unit_original="m3/h", status="amended", was="250 m3/h"),
+                PumpParameter(key="Rated Total Dynamic Head", category="hydraulic", value=32, unit_original="m", status="stated"),
+                PumpParameter(key="rated_tdh", category="hydraulic", value=32, unit_original="m", status="stated"),
+                PumpParameter(key="Motor Rating", category="driver", value=45, unit_original="kW", status="stated"),
+                PumpParameter(key="motor_voltage", category="driver", value="415 V", status="stated", was="415V"),
+                PumpParameter(key="casing_moc", category="moc", value="Cast Iron IS 210 FG 260", status="stated"),
+                PumpParameter(key="starter_type", category="driver", value=None, status="stated"),
+                PumpParameter(key="pump_head_check", category="hydraulic", value="26 m", unit_original="m", status="stated"),
+                PumpParameter(key="aux_power", category="driver", value="30 kW", unit_original="kW", status="stated"),
+                PumpParameter(key="supply_voltage", category="driver", value="415V, 3-Phase, 50 Hz", unit_original="V", status="stated"),
+            ],
+            special_requirements=[
+                "Duty point must lie within 80% to 110% of BEP flow",
+                "Duty point must lie within 80% to 110% of BEP",
+            ],
+        )
+        validate_tender(store, [pump], [])
+        keys = [p.key for p in pump.parameters]
+        self.assertEqual(len(keys), len(set(keys)))
+        self.assertIn("rated_flow", keys)
+        self.assertIn("rated_head", keys)
+        self.assertIn("motor_power", keys)
+        self.assertNotIn("starter_type", keys)  # omitted when value=None and no quote
+        voltage_p = [p for p in pump.parameters if p.key == "motor_voltage"][0]
+        self.assertIsNone(voltage_p.was)
+        casing_p = [p for p in pump.parameters if p.key == "casing_moc"][0]
+        self.assertEqual(casing_p.value, "Cast Iron IS 210 FG 260")
+        self.assertEqual(len(pump.special_requirements), 1)
+        by_k = {p.key: p for p in pump.parameters}
+        self.assertIsInstance(by_k["pump_head_check"].value, float)
+        self.assertEqual(by_k["pump_head_check"].value, 26.0)
+        self.assertEqual(by_k["aux_power"].value, 30.0)
+        self.assertEqual(by_k["supply_voltage"].value, 415.0)
+
+    def test_corrigendum_deadline_does_not_overwrite_wrong_condition(self) -> None:
+        c8 = TenderCondition(
+            id="COND-08",
+            category="deadline",
+            title="Bid Submission Deadline Extension",
+            detail="Earlier date 15-01-2027",
+        )
+        c9 = TenderCondition(
+            id="COND-09",
+            category="deadline",
+            title="Technical Bid Opening Date",
+            detail="Earlier opening 17-01-2027",
+        )
+        patches = [
+            AmendmentRecord(
+                target="deadline",
+                field="bid_submission_deadline",
+                old_value="15-01-2027",
+                new_value="28-01-2027 17:00 hrs",
+                source_file="Corrigendum_01.pdf",
+            ),
+            AmendmentRecord(
+                target="deadline",
+                field="technical_bid_opening_date",
+                old_value="17-01-2027",
+                new_value="30-01-2027 (11:00 HRS IST)",
+                source_file="Corrigendum_01.pdf",
+            ),
+        ]
+        apply_amendments([], [c8, c9], patches)
+        self.assertIn("28-01-2027", c8.detail)
+        self.assertNotIn("30-01-2027", c8.detail)
+        self.assertIn("30-01-2027", c9.detail)
+        self.assertEqual(c8.deadline_iso, "2027-01-28T17:00:00")
+        self.assertEqual(c9.deadline_iso, "2027-01-30T11:00:00")
+
+    def test_amendment_key_matching_does_not_bleed(self) -> None:
+        self.assertTrue(_keys_match("rated_head", "head"))
+        self.assertFalse(_keys_match("operating_head_range", "rated_head"))
+        self.assertFalse(_keys_match("operating_head_range", "head"))
+
+    def test_zip_upload_and_exports_e2e(self) -> None:
+        import pymupdf
+
+        buf = io.BytesIO()
+        doc = pymupdf.open()
+        page = doc.new_page()
+        page.insert_text((50, 50), "DS-01 Clear Water Pump: 200 m3/hr at 45 m head. Bids without EMD rejected.")
+        pdf_bytes = doc.tobytes()
+        doc.close()
+
+        with zipfile.ZipFile(buf, "w") as zf:
+            zf.writestr("tender_sample.pdf", pdf_bytes)
+        buf.seek(0)
+
+        client = TestClient(app)
+        res = client.post("/api/analyze", files=[("files", ("pack.zip", buf.getvalue(), "application/zip"))])
+        self.assertEqual(res.status_code, 200)
+        job_id = res.json()["job_id"]
+
+        st = client.get(f"/api/status/{job_id}").json()
+        self.assertEqual(st["status"], "completed")
+        self.assertEqual(client.get(f"/api/export/{job_id}/json").status_code, 200)
+        self.assertEqual(client.get(f"/api/export/{job_id}/excel").status_code, 200)
 
 
 if __name__ == "__main__":

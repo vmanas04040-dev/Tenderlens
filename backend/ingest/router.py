@@ -51,6 +51,7 @@ def ingest_pack(
     file_paths: list[Path],
     llm: Optional[LLMClient] = None,
     run_vision: bool = True,
+    on_progress=None,
 ) -> tuple[PageStore, list[TenderIssue]]:
     """Ingest all tender files into a unified PageStore with isolated errors."""
     seen_hashes: set[str] = set()
@@ -60,9 +61,12 @@ def ingest_pack(
     issues: list[TenderIssue] = []
 
     pack_hasher = hashlib.sha256()
+    sorted_paths = sorted(file_paths, key=lambda p: p.name)
 
-    for path in sorted(file_paths, key=lambda p: p.name):
+    for f_idx, path in enumerate(sorted_paths, start=1):
         filename = path.name
+        if on_progress:
+            on_progress(1, f"Reading file {f_idx}/{len(sorted_paths)}: {filename}")
         try:
             file_hash = _sha256_file(path)
             pack_hasher.update(file_hash.encode("ascii"))
@@ -145,27 +149,29 @@ def ingest_pack(
 
     # Two-step Vision transcription for scanned pages and drawings
     if run_vision:
-        for block in all_blocks:
-            if block.needs_vision and block.image_bytes_b64:
-                transcribed = None
-                if llm is not None:
-                    transcribed = llm.transcribe_image(
-                        block.image_bytes_b64,
-                        block.mime_type or "image/png",
-                        context_hint=f"File: {block.file}, {block.page_or_sheet}",
+        vision_blocks = [b for b in all_blocks if b.needs_vision and b.image_bytes_b64]
+        for v_idx, block in enumerate(vision_blocks, start=1):
+            if on_progress:
+                on_progress(1, f"Vision transcribing scan {v_idx}/{len(vision_blocks)}: {block.file} ({block.page_or_sheet})")
+            transcribed = None
+            if llm is not None:
+                transcribed = llm.transcribe_image(
+                    block.image_bytes_b64,
+                    block.mime_type or "image/png",
+                    context_hint=f"File: {block.file}, {block.page_or_sheet}",
+                )
+            if transcribed:
+                block.text = transcribed
+                block.needs_vision = False
+            else:
+                issues.append(
+                    TenderIssue(
+                        severity="HIGH",
+                        type="UNREAD_SCAN",
+                        message=f"Scanned page/image '{block.page_or_sheet}' in {block.file} could not be read (no Vision AI provider available).",
+                        source_file=block.file,
                     )
-                if transcribed:
-                    block.text = transcribed
-                    block.needs_vision = False
-                else:
-                    issues.append(
-                        TenderIssue(
-                            severity="HIGH",
-                            type="UNREAD_SCAN",
-                            message=f"Scanned page/image '{block.page_or_sheet}' in {block.file} could not be read (no Vision AI provider available).",
-                            source_file=block.file,
-                        )
-                    )
+                )
 
     # Build initial per-page coverage map
     coverage_map: dict[str, str] = {}

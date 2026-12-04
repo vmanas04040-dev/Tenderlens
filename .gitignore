@@ -25,6 +25,7 @@ __pycache__/
 venv/
 backend/.cache/
 backend/jobs/
+backend/sample_output_check.json
 
 # Frontend
 frontend/node_modules/

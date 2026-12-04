@@ -1,0 +1,22 @@
+# Never copy secrets, virtualenvs, caches, or confidential tender files into Docker image
+.git/
+.gitignore
+sample_data/
+*.zip
+*.pdf
+*.xlsx
+*.png
+*.jpg
+*.jpeg
+.env
+backend/.env
+backend/.venv/
+backend/.cache/
+backend/jobs/
+backend/tests/
+backend/__pycache__/
+**/__pycache__/
+frontend/node_modules/
+frontend/dist/
+.DS_Store
+Thumbs.db
