@@ -38,7 +38,7 @@ ALLOWED_ORIGINS = [
 SCAN_MIN_CHARS = 100
 SCAN_IMAGE_AREA_RATIO = 0.65
 SCAN_MIN_ALNUM_WORD_RATIO = 0.45
-SCAN_RENDER_DPI = 200
+SCAN_RENDER_DPI = 150
 
 # Excel quarantine sheet name keywords (case-insensitive)
 QUARANTINE_SHEET_KEYWORDS = ("draft", "rev0", "rev 0", "superseded", "do not use", "obsolete", "old")

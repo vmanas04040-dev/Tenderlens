@@ -41,8 +41,39 @@ def _page_image_area_ratio(page: fitz.Page) -> float:
     return min(img_area / page_area, 1.0)
 
 
-def read_pdf(file_path: Path, filename: str) -> tuple[list[PageBlock], int]:
-    """Extract digital text/tables per page and render scanned pages to 200 DPI PNG."""
+def _extract_fast_table_rows(page: fitz.Page) -> list[str]:
+    """Reconstruct multi-column table rows in C-speed using word bounding boxes."""
+    words = page.get_text("words")
+    if not words:
+        return []
+    rows_by_y: dict[float, list[tuple]] = {}
+    for w in words:
+        yb = round(w[1] / 3.0) * 3.0
+        rows_by_y.setdefault(yb, []).append(w)
+
+    table_lines: list[str] = []
+    for yb in sorted(rows_by_y):
+        line_words = sorted(rows_by_y[yb], key=lambda item: item[0])
+        cells: list[str] = []
+        cur_cell = [line_words[0][4]]
+        prev_x1 = line_words[0][2]
+        for w in line_words[1:]:
+            if w[0] - prev_x1 > 10.0:
+                cells.append(" ".join(cur_cell))
+                cur_cell = [w[4]]
+            else:
+                cur_cell.append(w[4])
+            prev_x1 = w[2]
+        cells.append(" ".join(cur_cell))
+        if len(cells) >= 2:
+            row_str = " | ".join(c.strip() for c in cells if c.strip())
+            if row_str:
+                table_lines.append(row_str)
+    return table_lines
+
+
+def read_pdf(file_path: Path, filename: str, on_progress=None) -> tuple[list[PageBlock], int]:
+    """Extract digital text/tables per page and render scanned pages to 150 DPI PNG."""
     blocks: list[PageBlock] = []
     doc = fitz.open(str(file_path))
     if doc.is_encrypted:
@@ -53,6 +84,8 @@ def read_pdf(file_path: Path, filename: str) -> tuple[list[PageBlock], int]:
 
     for page_idx in range(num_pages):
         page_num = page_idx + 1
+        if on_progress and (page_num == 1 or page_num % 5 == 0):
+            on_progress(1, f"Reading {filename} (page {page_num}/{num_pages})...")
         page = doc[page_idx]
         raw_text = (page.get_text("text") or "").strip()
         img_ratio = _page_image_area_ratio(page)
@@ -92,29 +125,23 @@ def read_pdf(file_path: Path, filename: str) -> tuple[list[PageBlock], int]:
                     clause_refs=refs,
                 )
             )
-            # Fast native C table detection via PyMuPDF
+            # Fast multi-column row extraction via PyMuPDF C word boxes (avoids slow find_tables CPU stalls)
             try:
-                tables = page.find_tables()
-                for t_idx, tbl in enumerate(tables.tables, start=1):
-                    rows = [
-                        " | ".join((cell or "").replace("\n", " ").strip() for cell in row)
-                        for row in tbl.extract()
-                        if any((cell or "").strip() for cell in row)
-                    ]
-                    if rows:
-                        tbl_text = "\n".join(rows)
-                        blocks.append(
-                            PageBlock(
-                                block_id=f"{filename}::p{page_num}::table{t_idx}",
-                                file=filename,
-                                page_or_sheet=page_label,
-                                source_type="digital_table",
-                                text=tbl_text,
-                                clause_refs=sorted(set(CLAUSE_REF_RE.findall(tbl_text))),
-                            )
+                rows = _extract_fast_table_rows(page)
+                if rows:
+                    tbl_text = "\n".join(rows)
+                    blocks.append(
+                        PageBlock(
+                            block_id=f"{filename}::p{page_num}::table1",
+                            file=filename,
+                            page_or_sheet=page_label,
+                            source_type="digital_table",
+                            text=tbl_text,
+                            clause_refs=sorted(set(CLAUSE_REF_RE.findall(tbl_text))),
                         )
+                    )
             except Exception as exc:
-                logger.debug("PyMuPDF table check skipped on %s p%d: %s", filename, page_num, exc)
+                logger.debug("Fast table extraction skipped on %s p%d: %s", filename, page_num, exc)
 
     doc.close()
     return blocks, num_pages

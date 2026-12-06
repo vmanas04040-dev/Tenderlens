@@ -130,8 +130,15 @@ export default function App() {
 
       <main className="mx-auto max-w-7xl px-6 py-7">
         {error && (
-          <div className="mb-6 rounded-xl border border-rose-300 bg-rose-50 px-4 py-3 text-xs font-medium text-rose-800">
-            {error}
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-rose-300 bg-rose-50 px-4 py-3 text-xs font-medium text-rose-800">
+            <span>{error}</span>
+            <button
+              type="button"
+              onClick={resetAll}
+              className="shrink-0 rounded-lg border border-rose-300 bg-white px-3 py-1.5 text-xs font-semibold text-rose-800 transition hover:bg-rose-100"
+            >
+              Try Another Pack
+            </button>
           </div>
         )}
 

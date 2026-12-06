@@ -84,7 +84,7 @@ def ingest_pack(
 
             ftype = _detect_file_type(path)
             if ftype == "pdf":
-                blocks, page_count = read_pdf(path, filename)
+                blocks, page_count = read_pdf(path, filename, on_progress=on_progress)
                 all_blocks.extend(blocks)
                 file_records.append(
                     FileRecord(filename=filename, sha256=file_hash, file_type="pdf", pages=page_count)

@@ -86,7 +86,7 @@ class LLMClient:
             gen_config.response_schema = schema_cls
 
         last_exc: Optional[Exception] = None
-        for attempt in range(3):
+        for attempt in range(2):
             try:
                 response = client.models.generate_content(
                     model=config.GEMINI_MODEL,
@@ -101,18 +101,13 @@ class LLMClient:
                 msg = str(exc)
                 if "404" in msg or "NOT_FOUND" in msg:
                     break
-                if "429" in msg or "RESOURCE_EXHAUSTED" in msg:
-                    # Wait briefly only once if fallback providers exist, else cap wait so UI never hangs
-                    if self.groq_api_key or self.openrouter_api_key:
-                        break  # immediately fail over to Groq/OpenRouter
-                    if attempt == 0:
-                        logger.warning("Gemini 429 rate limit hit; pacing 12s before single retry...")
-                        time.sleep(12.0)
-                        continue
-                    break
-                if attempt < 2:
-                    sleep_s = 1.5 * (2 ** attempt)
-                    logger.warning("Gemini (%s) retry %d after error: %s", config.GEMINI_MODEL, attempt + 1, exc)
+                if ("429" in msg or "503" in msg or "RESOURCE_EXHAUSTED" in msg or "UNAVAILABLE" in msg) and (
+                    self.groq_api_key or self.openrouter_api_key
+                ):
+                    break  # immediately fail over to Groq/OpenRouter instead of sleeping
+                if attempt == 0:
+                    sleep_s = 6.0 if ("429" in msg or "RESOURCE_EXHAUSTED" in msg) else 1.5
+                    logger.warning("Gemini (%s) retry after error: %s", config.GEMINI_MODEL, exc)
                     time.sleep(sleep_s)
         raise last_exc or RuntimeError("Gemini failed after retries")
 
@@ -127,7 +122,7 @@ class LLMClient:
         image_bytes = base64.b64decode(image_b64)
         part = types.Part.from_bytes(data=image_bytes, mime_type=mime_type)
 
-        for attempt in range(3):
+        for attempt in range(2):
             try:
                 response = client.models.generate_content(
                     model=config.GEMINI_MODEL,
@@ -139,14 +134,10 @@ class LLMClient:
                 raise RuntimeError("Empty vision response from Gemini")
             except Exception as exc:
                 msg = str(exc)
-                if "429" in msg or "RESOURCE_EXHAUSTED" in msg:
-                    if attempt == 0:
-                        time.sleep(12.0)
-                        continue
+                if attempt == 1:
                     raise
-                if attempt == 2:
-                    raise
-                time.sleep(1.5 * (2 ** attempt))
+                sleep_s = 6.0 if ("429" in msg or "RESOURCE_EXHAUSTED" in msg) else 1.5
+                time.sleep(sleep_s)
         raise RuntimeError("Gemini vision failed after retries")
 
     def _call_openai_compat(
@@ -174,7 +165,7 @@ class LLMClient:
 
         for attempt in range(2):
             try:
-                with httpx.Client(timeout=60.0) as client:
+                with httpx.Client(timeout=35.0) as client:
                     resp = client.post(url, headers=headers, json=body)
                     if resp.status_code == 400 and json_mode:
                         body.pop("response_format", None)

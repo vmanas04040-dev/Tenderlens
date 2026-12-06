@@ -64,6 +64,9 @@ def run_pipeline(
         on_progress=on_progress,
     )
     vision_urls = _save_vision_assets(store, asset_dir, asset_url_prefix)
+    # Free base64 image buffers from RAM immediately after saving asset files (critical on 512MB hosts)
+    for blk in store.blocks:
+        blk.image_bytes_b64 = None
 
     _step(2, "Classifying document roles, precedence order, and cross-references...")
     classify_issues = classify_store(store)
