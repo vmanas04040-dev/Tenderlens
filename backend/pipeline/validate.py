@@ -64,6 +64,9 @@ CANONICAL_PARAM_MAP = {
     "npsh": "npsh_required",
     "npshr": "npsh_required",
     "npsh_required": "npsh_required",
+    "npsha": "npsh_available",
+    "npsh_a": "npsh_available",
+    "npsh_available": "npsh_available",
     "liquid": "fluid",
     "pumped_liquid": "fluid",
     "fluid": "fluid",
@@ -127,6 +130,8 @@ UNIT_ALIASES = {
     "mpa": "MPa",
     "psi": "psi",
     "kg/cm2": "kgf / cm**2",
+    "kv": "kV",
+    "v": "V",
 }
 
 
@@ -230,6 +235,12 @@ def _to_si(value: object, unit_raw: Optional[str], key: str) -> tuple[Optional[f
         return None, None
 
     u_clean = re.sub(r"\s*\((?:g|a|abs|gauge)\)\s*$", "", inferred_unit.strip(), flags=re.IGNORECASE).lower()
+    if u_clean in ("kv", "kilovolt", "kilovolts") or ("voltage" in key.lower() and u_clean in ("v", "kv")):
+        try:
+            qty = ureg.Quantity(num, "kV" if ("kv" in u_clean or "kilo" in u_clean) else "V")
+            return round(float(qty.to("V").magnitude), 4), "V"
+        except Exception:
+            return num, inferred_unit.strip()
     if u_clean in ("%", "percent", "rpm", "hz", "v", "volts", "a", "amps", "nos", "no"):
         return num, inferred_unit.strip()
 
@@ -328,6 +339,15 @@ def validate_tender(
                 if not has_quote and param.category != "hydraulic":
                     continue
 
+            # Sync unit_original if string or evidence quote explicitly gives kV while unit says V
+            if param.key == "motor_voltage":
+                ev_quotes = " ".join(ev.quote for ev in param.evidence if ev.quote)
+                if isinstance(param.value, str) and re.search(r"\bkv\b", param.value, re.IGNORECASE):
+                    param.unit_original = "kV"
+                elif (param.unit_original or "").strip().lower() == "v" and isinstance(param.value, (int, float)) and param.value < 50:
+                    if re.search(rf"\b{re.escape(str(param.value))}\s*kv\b", ev_quotes, re.IGNORECASE):
+                        param.unit_original = "kV"
+
             val_si, unit_si = _to_si(param.value, param.unit_original, param.key)
             if val_si is not None:
                 param.value_si = val_si
@@ -339,8 +359,12 @@ def validate_tender(
                     param.value = float(param.value)
                 elif isinstance(param.value, str) and not re.search(r"\d\s*(?:to|-)\s*\d", param.value, re.IGNORECASE):
                     m_lead = re.match(r"^\s*([+-]?\d+(?:\.\d+)?)", param.value)
+                    m_labeled = re.search(r":\s*([+-]?\d+(?:\.\d+)?)\b", param.value)
+                    nums_in_str = re.findall(r"[+-]?\d+(?:\.\d+)?", param.value)
                     if m_lead:
                         param.value = float(m_lead.group(1))
+                    elif m_labeled and len(nums_in_str) == 1:
+                        param.value = float(m_labeled.group(1))
 
             for ev in param.evidence:
                 ev.verified = _verify_evidence(ev, text_by_file)
@@ -378,15 +402,65 @@ def validate_tender(
         motor_p = _get_si_param(pump, "motor_power") or _get_si_param(pump, "power")
         eff_p = _get_si_param(pump, "efficiency")
 
-        if eff_p and eff_p.value_si is not None and eff_p.value_si > 100:
+        if flow_p and flow_p.value_si is not None and flow_p.value_si <= 0:
             issues.append(
                 TenderIssue(
                     severity="HIGH",
                     type="PHYSICS_WARNING",
-                    message=f"{pump.pump_id}: stated efficiency ({eff_p.value_si}%) exceeds 100%.",
+                    message=f"{pump.pump_id}: stated flow ({flow_p.value_si} {flow_p.unit_si or ''}) must be greater than zero.",
                     related_id=pump.pump_id,
                 )
             )
+        if head_p and head_p.value_si is not None and head_p.value_si <= 0:
+            issues.append(
+                TenderIssue(
+                    severity="HIGH",
+                    type="PHYSICS_WARNING",
+                    message=f"{pump.pump_id}: stated head ({head_p.value_si} {head_p.unit_si or ''}) must be greater than zero.",
+                    related_id=pump.pump_id,
+                )
+            )
+        if eff_p and eff_p.value_si is not None and (eff_p.value_si <= 0 or eff_p.value_si > 100):
+            issues.append(
+                TenderIssue(
+                    severity="HIGH",
+                    type="PHYSICS_WARNING",
+                    message=f"{pump.pump_id}: stated efficiency ({eff_p.value_si}%) is outside realistic bounds (0-100%).",
+                    related_id=pump.pump_id,
+                )
+            )
+        speed_p = _get_si_param(pump, "speed_rpm")
+        if speed_p and speed_p.value_si is not None and (speed_p.value_si <= 0 or speed_p.value_si > 3600):
+            issues.append(
+                TenderIssue(
+                    severity="HIGH",
+                    type="PHYSICS_WARNING",
+                    message=f"{pump.pump_id}: stated speed ({speed_p.value_si} rpm) is outside typical pump speed bounds.",
+                    related_id=pump.pump_id,
+                )
+            )
+        npshr_p = _get_si_param(pump, "npsh_required")
+        npsha_p = _get_si_param(pump, "npsh_available")
+        if npshr_p and npshr_p.value_si is not None and npshr_p.value_si > 10.0:
+            issues.append(
+                TenderIssue(
+                    severity="HIGH",
+                    type="PHYSICS_WARNING",
+                    message=f"{pump.pump_id}: stated NPSH required ({npshr_p.value_si} m) exceeds atmospheric water head (~10 m).",
+                    related_id=pump.pump_id,
+                )
+            )
+        if npsha_p and npshr_p and npsha_p.value_si is not None and npshr_p.value_si is not None:
+            min_npsha = max(npshr_p.value_si + 1.0, npshr_p.value_si * 1.3)
+            if npsha_p.value_si < min_npsha:
+                issues.append(
+                    TenderIssue(
+                        severity="HIGH",
+                        type="PHYSICS_WARNING",
+                        message=f"{pump.pump_id}: NPSH available ({npsha_p.value_si} m) is below safe margin ({min_npsha:.2f} m) for NPSHr ({npshr_p.value_si} m).",
+                        related_id=pump.pump_id,
+                    )
+                )
 
         if flow_p and head_p and motor_p and flow_p.value_si and head_p.value_si and motor_p.value_si:
             q_m3h = flow_p.value_si

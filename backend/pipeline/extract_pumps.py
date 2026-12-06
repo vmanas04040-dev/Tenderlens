@@ -284,7 +284,7 @@ def extract_pumps(
     other_equip = _dedupe_equip(other_equip)
     existing_equip = _dedupe_equip(existing_equip)
     pumps_list = list(merged_pumps.values())
-    vision_files = {b.file for b in store.blocks if b.source_type == "vision_only"}
+    vision_page_keys = {(b.file, b.page_or_sheet) for b in store.blocks if b.source_type == "vision_only"}
     vision_blocks_ids = {b.block_id for b in store.blocks if b.source_type == "vision_only"}
 
     # --- PASS 2A (MAP): Extract pump parameters across EVERY chunk (zero truncation!) ---
@@ -300,7 +300,7 @@ def extract_pumps(
                 "Scan this chunk and return updates ONLY for pumps mentioned or specified in this chunk.\n"
                 "CRITICAL RULES:\n"
                 "1. Quote FIRST, value SECOND: every parameter MUST include `evidence` with exact `file`, `page_or_sheet`, `clause_or_cell`, `block_id`, and verbatim `quote`.\n"
-                "2. ALWAYS use canonical `snake_case` keys: `rated_flow`, `rated_head`, `operating_head_range`, `npsh_required`, `pump_efficiency`, `speed_rpm`, `fluid`, `casing_moc`, `impeller_moc`, `shaft_moc`, `wear_ring_moc`, `motor_power`, `motor_voltage`, `starter_type`, `enclosure`.\n"
+                "2. ALWAYS use canonical `snake_case` keys: `rated_flow`, `rated_head`, `discharge_pressure`, `operating_head_range`, `npsh_required`, `npsh_available`, `pump_efficiency`, `speed_rpm`, `fluid`, `casing_moc`, `impeller_moc`, `shaft_moc`, `wear_ring_moc`, `motor_power`, `motor_voltage`, `starter_type`, `enclosure`. (Never map 'NPSH available' to `npsh_required`—use `npsh_available`.)\n"
                 "3. ALWAYS populate `value` with the concrete number or descriptive text (e.g. 'Raw Municipal Sewage', 'Cast Iron IS 210 FG 260', 'SS 410', 'IP68 Submersible'); NEVER leave `value` null when the text appears in the quote.\n"
                 "4. NEVER emit unmentioned optional fields (like `starter_type`) as 'stated'; omit optional fields that do not appear in the chunk.\n"
                 "5. Leave `was` null (only Corrigendums set `was`). If a parameter references another clause (e.g. 'as per Clause 6.7.2'), record it so Pass 2B resolves it.\n"
@@ -320,7 +320,7 @@ def extract_pumps(
                         continue
                     for param in upd.parameters:
                         if param.evidence and all(
-                            (ev.block_id in vision_blocks_ids or ev.file in vision_files)
+                            (ev.block_id in vision_blocks_ids or (ev.file, ev.page_or_sheet) in vision_page_keys)
                             for ev in param.evidence
                         ):
                             if param.status == "stated":

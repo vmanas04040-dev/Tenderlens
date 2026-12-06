@@ -15,6 +15,7 @@ from core.schema import AmendmentRecord, EvidenceRef, FileRecord, PageBlock, Pag
 from ingest.excel_reader import read_excel
 from main import app
 from pipeline.amendments import _keys_match, apply_amendments
+from pipeline.classify import extract_precedence_order
 from pipeline.validate import _to_si, deduplicate_pump_parameters, deduplicate_special_requirements, validate_tender
 
 
@@ -200,6 +201,54 @@ class TestTenderLensValidation(unittest.TestCase):
         self.assertTrue(_keys_match("rated_head", "head"))
         self.assertFalse(_keys_match("operating_head_range", "rated_head"))
         self.assertFalse(_keys_match("operating_head_range", "head"))
+
+    def test_kv_unit_sync_labeled_amendment_physics_bounds_and_precedence(self) -> None:
+        store = PageStore(
+            tender_id="test_audit_fixes",
+            blocks=[
+                PageBlock(
+                    block_id="boq::Notes",
+                    file="boq.xlsx",
+                    page_or_sheet="Notes",
+                    source_type="excel_sheet",
+                    text="In case of discrepancy, the order of precedence in GCC Clause 4.3 shall apply.",
+                ),
+                PageBlock(
+                    block_id="nit::p8",
+                    file="nit.pdf",
+                    page_or_sheet="Page 8",
+                    source_type="digital_text",
+                    text="4.3 Order of Precedence\n(a) Corrigenda and addenda\n(b) Special Conditions\n(c) Data Sheets\n(d) Technical Specifications",
+                ),
+            ],
+        )
+        precedence = extract_precedence_order(store)
+        self.assertGreaterEqual(len(precedence), 3)
+        self.assertIn("Corrigenda", precedence[0])
+
+        pump = PumpSpec(
+            pump_id="DS-02",
+            name="Clear Water Pump",
+            parameters=[
+                PumpParameter(
+                    key="motor_voltage",
+                    category="driver",
+                    value=3.3,
+                    unit_original="V",
+                    status="derived",
+                    evidence=[EvidenceRef(file="nit.pdf", page_or_sheet="Page 14", quote="motors rated above 150 kW: 3.3 kV, 3 phase")],
+                ),
+                PumpParameter(key="rated_head", category="hydraulic", value="Rated head: 72 m", unit_original="m", status="amended", was="68 m"),
+                PumpParameter(key="npsh_available", category="hydraulic", value=10.1, unit_original="m", status="stated"),
+                PumpParameter(key="npsh_required", category="hydraulic", value=11.0, unit_original="m", status="stated"),
+            ],
+        )
+        issues = validate_tender(store, [pump], [])
+        by_k = {p.key: p for p in pump.parameters}
+        self.assertEqual(by_k["motor_voltage"].unit_original, "kV")
+        self.assertAlmostEqual(by_k["motor_voltage"].value_si, 3300.0, places=1)
+        self.assertEqual(by_k["rated_head"].value, 72.0)
+        self.assertIn("PHYSICS_WARNING", {i.type for i in issues})
 
     def test_zip_upload_and_exports_e2e(self) -> None:
         import pymupdf

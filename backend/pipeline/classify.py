@@ -41,11 +41,15 @@ def classify_store(store: PageStore) -> list[TenderIssue]:
             continue
 
         full_text = "\n".join(blocks_by_file.get(f_rec.filename, []))
-        header_text = full_text[:1000].lower()
-        sample_text = full_text[:6000].lower()
+        header_text = full_text[:1500].lower()
+        sample_text = full_text[:8000].lower()
 
         if any(kw in header_text for kw in ("corrigendum", "addendum", "amendment notice")):
             f_rec.role = "CORRIGENDUM"
+            continue
+
+        if any(kw in header_text for kw in ("tender document", "notice inviting tender", "volume i")) and len(full_text) > 15000:
+            f_rec.role = "MAIN_TENDER"
             continue
 
         scores: dict[str, int] = {}
@@ -62,20 +66,26 @@ def classify_store(store: PageStore) -> list[TenderIssue]:
 
     store.cross_references = {k: sorted(v) for k, v in all_refs.items()}
 
-    # Check if any explicitly referenced Annexure letter/number has no matching file content
-    corpus_lower = " ".join(
-        " ".join(texts)[:2000].lower() for texts in blocks_by_file.values()
-    )
+    # Check if any explicitly referenced Annexure has no matching content in the full pack
+    corpus_lower = " ".join(" ".join(texts).lower() for texts in blocks_by_file.values())
     all_filenames_lower = " ".join(f.filename.lower() for f in store.files)
+    has_drawings = any(f.role == "DRAWING" for f in store.files)
     seen_missing: set[str] = set()
     for src_file, refs in store.cross_references.items():
         for ref in refs:
             m = re.match(r"annexure[-\s]?([a-z0-9]+)", ref, re.IGNORECASE)
             if m:
                 tag = m.group(1).lower()
+                # Check if defined inline (e.g. "Annexure-D: Inspection and Test Plan") or as a separate file
+                inline_defined = bool(
+                    re.search(rf"annexure[-\s]?{re.escape(tag)}\s*:", corpus_lower)
+                    or (
+                        has_drawings
+                        and re.search(rf"annexure[-\s]?{re.escape(tag)}[^\n]{{0,80}}(?:drawing|separate image)", corpus_lower)
+                    )
+                )
                 if (
-                    f"annexure-{tag}" not in corpus_lower
-                    and f"annexure {tag}" not in corpus_lower
+                    not inline_defined
                     and f"annex-{tag}" not in all_filenames_lower
                     and f"annex {tag}" not in all_filenames_lower
                     and f"annex{tag}" not in all_filenames_lower
@@ -95,13 +105,18 @@ def classify_store(store: PageStore) -> list[TenderIssue]:
 
 def extract_precedence_order(store: PageStore) -> list[str]:
     """Extract the tender's stated order of precedence (e.g., Clause 4.3) if present."""
+    fallback_ordered: list[str] = []
     for block in store.blocks:
         if "order of precedence" in block.text.lower() or "priority of documents" in block.text.lower():
             m = PRECEDENCE_RE.search(block.text)
             if m:
                 snippet = m.group(1)
                 lines = [ln.strip(" .;-•\t") for ln in snippet.splitlines() if ln.strip()]
-                ordered = [ln for ln in lines if 4 < len(ln) < 60][:6]
-                if ordered:
+                ordered = [ln for ln in lines if 4 < len(ln) < 70 and "shall apply" not in ln.lower()][:8]
+                if len(ordered) >= 2:
                     return ordered
+                if ordered and not fallback_ordered:
+                    fallback_ordered = ordered
+    if fallback_ordered:
+        return fallback_ordered
     return ["Corrigendum", "Data Sheet", "BOQ", "Main Tender Clauses", "Drawings"]
